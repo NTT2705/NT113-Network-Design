@@ -1,0 +1,91 @@
+! HQ-E - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === D1 PORTS AND PRIVATE OSPF - NO DEFAULT YET ===
+configure terminal
+hostname HQ-E
+interface GigabitEthernet0/0
+ shutdown
+ description TO_HQ-C1
+ ip address 10.100.0.37 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ shutdown
+ description TO_HQ-C2
+ ip address 10.100.0.41 255.255.255.252
+ no shutdown
+ exit
+interface Serial0/3/0
+ shutdown
+ description TO_ISP1
+ ip address 192.0.2.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+ exit
+interface Serial0/3/1
+ shutdown
+ description TO_ISP2
+ ip address 198.51.100.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+ exit
+interface Loopback0
+ ip address 10.100.2.7 255.255.255.255
+ exit
+router ospf 1
+ router-id 10.100.2.7
+ passive-interface Loopback0
+ network 10.100.2.7 0.0.0.0 area 0
+ network 10.100.0.36 0.0.0.3 area 0
+ network 10.100.0.40 0.0.0.3 area 0
+ exit
+ip route 10.0.0.0 255.0.0.0 Null0 254
+ip route 172.16.0.0 255.240.0.0 Null0 254
+ip route 192.168.0.0 255.255.0.0 Null0 254
+end
+!
+! === D2 BASIC EBGP - ONLY ISP1 NEIGHBOR ACTIVE - MANUAL BACKUP ===
+configure terminal
+router bgp 65000
+ bgp router-id 10.100.2.7
+ no neighbor 198.51.100.1 remote-as 65002
+ neighbor 192.0.2.1 remote-as 65001
+ exit
+end
+!
+! === D3 SINGLE ISP1 PAT - ACL INTERFACE OVERLOAD - RUNTIME UNVERIFIED ===
+configure terminal
+ip access-list extended NAT_HQ
+ deny ip 10.10.0.0 0.0.31.255 10.0.0.0 0.255.255.255
+ deny ip 10.10.0.0 0.0.31.255 172.16.0.0 0.15.255.255
+ deny ip 10.10.0.0 0.0.31.255 192.168.0.0 0.0.255.255
+ permit ip 10.10.0.0 0.0.31.255 any
+ exit
+interface GigabitEthernet0/0
+ ip nat inside
+ exit
+interface GigabitEthernet0/1
+ ip nat inside
+ exit
+interface Serial0/3/0
+ ip nat outside
+ exit
+interface Serial0/3/1
+ ip nat outside
+ exit
+ip nat inside source list NAT_HQ interface Serial0/3/0 overload
+end
+!
+! D4 gate: BGP/filter and public probes pass; D3 NAT syntax/roles accepted.
+! D4 provides LAN default routes; THEN test PC NAT before saving the checkpoint.
+! RIB-default conditional only; upstream reachability tracking is NOT implemented.
+! === D4 ADVERTISE INSTALLED DEFAULT INTO OSPF ===
+configure terminal
+router ospf 1
+ default-information originate
+ exit
+end
+!

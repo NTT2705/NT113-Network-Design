@@ -1,0 +1,14 @@
+﻿PASS: 8 one-device artifacts planned (dry run); no GUI/.pkt operations
+PASS: 8 one-device artifacts checked; no GUI/.pkt operations
+PASS: JavaScript syntax check
+MOCK PASS: disarmed rejects inputs
+MOCK PASS: wrong test document rejected
+MOCK PASS: ambiguous test documents rejected
+MOCK PASS: other HQ document rejected
+MOCK PASS: HQ device and early PC rejected
+MOCK PASS: device rename after observation rejected
+MOCK PASS: incorrect focus rejected
+MOCK PASS: single-line input with separate Enter
+MOCK PASS: PC fields gated after router review
+MOCK PASS: emergency STOP blocks next action
+RESULT: 10 mocked safety cases passed; ZERO real GUI actions. Not a Packet Tracer test.

@@ -1,0 +1,16 @@
+show ip interface brief
+show ip route
+show ip bgp summary
+show ip bgp
+show controllers serial 0/2/0
+show interfaces Serial0/2/0
+ping 192.0.2.2
+show controllers serial 0/2/1
+show interfaces Serial0/2/1
+ping 203.0.113.2
+show controllers serial 0/3/0
+show interfaces Serial0/3/0
+ping 203.0.113.6
+show controllers serial 0/3/1
+show interfaces Serial0/3/1
+ping 203.0.113.10

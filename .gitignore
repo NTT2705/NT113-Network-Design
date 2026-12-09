@@ -1,0 +1,57 @@
+# Python / Node caches and local dependencies
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.cache/
+
+# Temporary files and editor/OS state (do not exclude project backups)
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+*.stackdump
+.idea/
+.vscode/
+
+# Local credentials, private material and machine-specific agent state
+.env
+.env.*
+!.env.example
+!.env.sample
+secrets/
+.private/
+.ssh/
+.aws/
+.azure/
+.gcloud/
+.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+credentials.*.json
+*.secret
+*.secret.*
+
+# Intentionally track configs, scripts, planning, context and evidence/logs.
+# Intentionally track all existing .pkt checkpoints, backup .pkt files and ZIPs.
+# Embedded secrets in IOS text / .pkt files require review; filenames cannot catch them.

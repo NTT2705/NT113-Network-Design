@@ -1,0 +1,31 @@
+! HQ-E SINGLE ISP PAT ONLY - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! LIMITED COMPATIBILITY TEST. Not equivalent to dual-ISP NAT/failover.
+! Same single-ISP1 PAT policy as current HQ-E D3; choose ONE entry point, not both.
+! Do not apply while using ISP2 or after unknown prior NAT configuration.
+! === D3COMPAT SINGLE ISP1 PAT - DOES NOT SATISFY DUAL ISP NAT ===
+configure terminal
+ip access-list extended NAT_HQ
+ deny ip 10.10.0.0 0.0.31.255 10.0.0.0 0.255.255.255
+ deny ip 10.10.0.0 0.0.31.255 172.16.0.0 0.15.255.255
+ deny ip 10.10.0.0 0.0.31.255 192.168.0.0 0.0.255.255
+ permit ip 10.10.0.0 0.0.31.255 any
+ exit
+interface GigabitEthernet0/0
+ ip nat inside
+ exit
+interface GigabitEthernet0/1
+ ip nat inside
+ exit
+interface Serial0/3/0
+ ip nat outside
+ exit
+interface Serial0/3/1
+ ip nat outside
+ exit
+ip nat inside source list NAT_HQ interface Serial0/3/0 overload
+end
+!

@@ -1,0 +1,6 @@
+show running-config
+show ip interface brief
+show ip protocols
+show ip ospf
+show ip ospf neighbor
+ping 10.100.2.11

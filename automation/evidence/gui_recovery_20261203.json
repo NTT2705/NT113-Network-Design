@@ -1,0 +1,48 @@
+{
+  "attempt_date": "2026-12-03",
+  "ended_utc": "2026-12-03 00:05:34 UTC",
+  "actions": [
+    {
+      "action": "Reset node_repl kernel",
+      "result": "success"
+    },
+    {
+      "action": "Import @oai/sky in fresh kernel",
+      "result": "success"
+    },
+    {
+      "action": "sky.list_windows()",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Computer Use native pipe is unavailable: failed to connect native pipe: The system cannot find the file specified. (os error 2)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "action": "Wait two seconds, then sky.list_apps()",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Computer Use native pipe is unavailable: failed to connect native pipe: The system cannot find the file specified. (os error 2)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "outcome": "BLOCKED_NATIVE_PIPE_UNAVAILABLE_STOPPED",
+  "mouse_keyboard_input_sent": false,
+  "software_installed": false,
+  "system_permissions_changed": false,
+  "pkt_created": false,
+  "router_created": false,
+  "merge_attempted": false,
+  "ios_ping_ospf_tested": false,
+  "screenshots_captured": false,
+  "notes": "User-authorized live PoC could not start. Stopped after simple recovery attempts; no simulated success. Two PacketTracer processes seen by Get-Process (23184,23760), both with empty MainWindowTitle."
+}

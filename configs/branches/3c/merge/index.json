@@ -1,0 +1,89 @@
+[
+  {
+    "file": "proposed/BR1-E.txt",
+    "source": "configs/branches/3c/proposed/BR1-E.txt",
+    "source_sha256": "3a0f57c5af5b8e78dbcababbeecdc04ae584eadcd6cf704deb177866bac3b346",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "2911 C1/C2 Merge verified by user on BR1-E only; other devices pending"
+  },
+  {
+    "file": "proposed/BR1-CC.txt",
+    "source": "configs/branches/3c/proposed/BR1-CC.txt",
+    "source_sha256": "3d227d78cf8a46d4e9bf73e5aea683ac3e8f6a42db0a4d8188d6ab10def52865",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  },
+  {
+    "file": "proposed/BR1-AS.txt",
+    "source": "configs/branches/3c/proposed/BR1-AS.txt",
+    "source_sha256": "70296a7d129fc84c0876520b5812aa819d5637c15f57aec78789549214d73909",
+    "phases": [
+      "C1"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  },
+  {
+    "file": "proposed/BR2-E.txt",
+    "source": "configs/branches/3c/proposed/BR2-E.txt",
+    "source_sha256": "d840d6e5fbee3f4fa32abdb472e5e48e893a872612f2e8854f805c797acf87d4",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "2911 C1/C2 Merge verified by user on BR1-E only; other devices pending"
+  },
+  {
+    "file": "proposed/BR2-CC.txt",
+    "source": "configs/branches/3c/proposed/BR2-CC.txt",
+    "source_sha256": "a75218d80fbe30424cfbc14e9f32b9e148cd4577166881e9ccae167cfc02244d",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  },
+  {
+    "file": "proposed/BR2-AS.txt",
+    "source": "configs/branches/3c/proposed/BR2-AS.txt",
+    "source_sha256": "29f1b72ca83bb2b46ac8d2df8d76d61a2aaffed41ee36077df8e3b864aab3e21",
+    "phases": [
+      "C1"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  },
+  {
+    "file": "proposed/BR3-E.txt",
+    "source": "configs/branches/3c/proposed/BR3-E.txt",
+    "source_sha256": "b8cccafcc656d7e7ccdbaaa8774a15fbadf5ee8cfc3d65330329bfe19acba2e6",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "2911 C1/C2 Merge verified by user on BR1-E only; other devices pending"
+  },
+  {
+    "file": "proposed/BR3-CC.txt",
+    "source": "configs/branches/3c/proposed/BR3-CC.txt",
+    "source_sha256": "0ef51c7a18dd373b4cf9111504c188eb3964a38a234ae011f52b9d4de1d4db4b",
+    "phases": [
+      "C1",
+      "C2"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  },
+  {
+    "file": "proposed/BR3-AS.txt",
+    "source": "configs/branches/3c/proposed/BR3-AS.txt",
+    "source_sha256": "4a417a7af5336c19f4b10a70aae45c9186eb90fb71e6d412d4d46c4ce1441352",
+    "phases": [
+      "C1"
+    ],
+    "gate": "SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable"
+  }
+]

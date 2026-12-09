@@ -1,0 +1,271 @@
+{
+  "scope": "3E preparation E0/E1 only; not a VPN deployment generator",
+  "source": "context/NT113_Moc_03D_Context_v2.md",
+  "source_sha256": "acdbb85946176e7f0c3716e04ca9bbf810ab7f7347d76f5c25ceb38be3344cac",
+  "source_checkpoint": "section 30, 2026-12-09 22:14 ICT",
+  "design_model": "planning/3cd_plan.json",
+  "design_model_unchanged": true,
+  "runtime_evidence_source": "user context; not independently simulated this turn",
+  "platform": {
+    "model": "Cisco 2911",
+    "simulator": "Packet Tracer 8.2.2"
+  },
+  "phases": {
+    "E0": "prepared, runtime pending",
+    "E1": "prepared, runtime pending",
+    "E2": "not generated",
+    "E3": "not generated",
+    "E4": "not run"
+  },
+  "vpn_architecture": "Hub-and-Spoke",
+  "design_technology": "IKEv2/VTI",
+  "implementation_selected": null,
+  "capabilities": {
+    "securityk9": {
+      "local_help": "listed in CLI_routerIOS15.htm",
+      "runtime": "pending"
+    },
+    "ikev2": {
+      "local_help": "not found in two router CLI help tables",
+      "runtime": "pending"
+    },
+    "vti_ipsec_profile": {
+      "local_help": "not found in two router CLI help tables",
+      "runtime": "pending"
+    },
+    "ikev1_crypto_map": {
+      "local_help": "listed in CLI_routerIOS.htm",
+      "runtime": "pending"
+    },
+    "gre": {
+      "local_help": "listed in both router CLI help tables",
+      "runtime": "pending"
+    },
+    "gre_over_ipsec": {
+      "local_help": "component CLI only; combination unverified",
+      "runtime": "pending"
+    }
+  },
+  "hq_core_runtime_deltas": [
+    {
+      "id": "HQ-E--HQ-C1",
+      "stage": "3d",
+      "kind": "routed",
+      "a": "HQ-E",
+      "ap": "GigabitEthernet0/0",
+      "b": "HQ-C1",
+      "bp": "GigabitEthernet0/2",
+      "confirmed": true,
+      "subnet": "10.100.0.36/30",
+      "aip": "10.100.0.37",
+      "bip": "10.100.0.38",
+      "runtime_evidence": "context section 30.1; user CLI, not re-tested by assistant",
+      "core_delta_applied_manually": true,
+      "core_mode": "routed/no switchport",
+      "core_description": "TO_HQ-E",
+      "core_shutdown": false,
+      "ospf_process": 1,
+      "ospf_area": 0,
+      "core_ospf_passive": false,
+      "status": "up/up; OSPF FULL per context",
+      "direct_ping_evidence": "not retained in context"
+    },
+    {
+      "id": "HQ-E--HQ-C2",
+      "stage": "3d",
+      "kind": "routed",
+      "a": "HQ-E",
+      "ap": "GigabitEthernet0/1",
+      "b": "HQ-C2",
+      "bp": "GigabitEthernet0/2",
+      "confirmed": true,
+      "subnet": "10.100.0.40/30",
+      "aip": "10.100.0.41",
+      "bip": "10.100.0.42",
+      "runtime_evidence": "context section 30.1; user CLI, not re-tested by assistant",
+      "core_delta_applied_manually": true,
+      "core_mode": "routed/no switchport",
+      "core_description": "TO_HQ-E",
+      "core_shutdown": false,
+      "ospf_process": 1,
+      "ospf_area": 0,
+      "core_ospf_passive": false,
+      "status": "up/up; OSPF FULL per context",
+      "direct_ping_evidence": "not retained in context"
+    }
+  ],
+  "hq_default_recovery": {
+    "device": "HQ-E",
+    "context_section": "30.2",
+    "historical_commands": [
+      "router ospf 1",
+      "no default-information originate",
+      "default-information originate"
+    ],
+    "execute_again": false,
+    "observed": "Type-5 default; adv router 10.100.2.7; E2 metric 1 tag 1; Core O*E2 via HQ-E",
+    "always_keyword": "rejected by runtime CLI",
+    "withdrawal_or_reopen_tested": false
+  },
+  "hq_peer_return_route_e1": {
+    "current": "BGP default via 192.0.2.1, Serial0/3/0; verify lookups",
+    "change_prepared": false,
+    "future_e2": "review public /32 pinning and tunnel recursion after capability gate"
+  },
+  "branches": [
+    {
+      "router": "BR1-E",
+      "interface": "Serial0/3/0",
+      "address": "203.0.113.2/30",
+      "isp_next_hop": "203.0.113.1",
+      "hq_peers": [
+        "192.0.2.2",
+        "198.51.100.2"
+      ],
+      "existing_generated_route_syntax": "interface_and_next_hop",
+      "runtime_peer_forwarding": "unconfirmed; context reports Null0 /32; collect RIB/config first",
+      "candidate_route_syntax": "next_hop_only_AD1",
+      "apply_condition": "missing/inactive preferred /32; connected next-hop reachable; BR1 first",
+      "cli_delta": "configs/vpn/3e/E1/BR1-E-PEER-ROUTES-CLI.txt",
+      "runtime_e1_status": "pending"
+    },
+    {
+      "router": "BR2-E",
+      "interface": "Serial0/3/0",
+      "address": "203.0.113.6/30",
+      "isp_next_hop": "203.0.113.5",
+      "hq_peers": [
+        "192.0.2.2",
+        "198.51.100.2"
+      ],
+      "existing_generated_route_syntax": "interface_and_next_hop",
+      "runtime_peer_forwarding": "unconfirmed; context reports Null0 /32; collect RIB/config first",
+      "candidate_route_syntax": "next_hop_only_AD1",
+      "apply_condition": "missing/inactive preferred /32; connected next-hop reachable; BR1 first",
+      "cli_delta": "configs/vpn/3e/E1/BR2-E-PEER-ROUTES-CLI.txt",
+      "runtime_e1_status": "pending"
+    },
+    {
+      "router": "BR3-E",
+      "interface": "Serial0/3/0",
+      "address": "203.0.113.10/30",
+      "isp_next_hop": "203.0.113.9",
+      "hq_peers": [
+        "192.0.2.2",
+        "198.51.100.2"
+      ],
+      "existing_generated_route_syntax": "interface_and_next_hop",
+      "runtime_peer_forwarding": "unconfirmed; context reports Null0 /32; collect RIB/config first",
+      "candidate_route_syntax": "next_hop_only_AD1",
+      "apply_condition": "missing/inactive preferred /32; connected next-hop reachable; BR1 first",
+      "cli_delta": "configs/vpn/3e/E1/BR3-E-PEER-ROUTES-CLI.txt",
+      "runtime_e1_status": "pending"
+    }
+  ],
+  "asns": {
+    "HQ-E": 65000,
+    "ISP1": 65001,
+    "ISP2": 65002
+  },
+  "vpn_reserved": [
+    {
+      "branch": "BR1",
+      "primary": "10.100.3.0/30",
+      "secondary": "10.100.3.4/30",
+      "costs": [
+        10,
+        100
+      ]
+    },
+    {
+      "branch": "BR2",
+      "primary": "10.100.3.8/30",
+      "secondary": "10.100.3.12/30",
+      "costs": [
+        10,
+        100
+      ]
+    },
+    {
+      "branch": "BR3",
+      "primary": "10.100.3.16/30",
+      "secondary": "10.100.3.20/30",
+      "costs": [
+        10,
+        100
+      ]
+    }
+  ],
+  "preserve": {
+    "private_discards": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "discard_ad": 254,
+    "branch_hq_peer_null0_ad": 254,
+    "nat_acls": {
+      "HQ-E": "NAT_HQ",
+      "BR1-E": "NAT_BRANCH",
+      "BR2-E": "NAT_BRANCH",
+      "BR3-E": "NAT_BRANCH"
+    },
+    "overload_interface": "Serial0/3/0",
+    "lan_wan_configs": "unchanged",
+    "historical_hash_baselines": "unchanged"
+  },
+  "reported_results": {
+    "lan_cases": [
+      67,
+      67
+    ],
+    "lan_echoes": [
+      268,
+      268
+    ],
+    "wan_links": [
+      6,
+      6
+    ],
+    "wan_echoes": [
+      30,
+      30
+    ],
+    "internet_reachable_cases": [
+      26,
+      26
+    ],
+    "internet_full_cases": [
+      25,
+      26
+    ],
+    "internet_echoes": [
+      103,
+      104
+    ],
+    "outstanding_retry": "PC-A-KD1 -> 198.18.2.1: 3/4",
+    "pat_runtime_edges": [
+      4,
+      4
+    ],
+    "active_nat_entry_captured": false,
+    "vpn_runtime": false,
+    "dual_isp_failover": false
+  },
+  "checkpoint_files_observed": [
+    {
+      "path": "topology/NT113_Moc03D_WAN_Baseline.pkt",
+      "exists": true,
+      "size_bytes": 135069,
+      "opened_or_modified": false,
+      "saved_running_state_verified": false
+    },
+    {
+      "path": "topology/NT113_Moc03E_VPN.pkt",
+      "exists": true,
+      "size_bytes": 135069,
+      "opened_or_modified": false,
+      "saved_running_state_verified": false
+    }
+  ]
+}

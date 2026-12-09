@@ -1,0 +1,20 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/hq_future_additions/HQ-C1-ADDONLY.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: OFFLINE HQ DELTA ONLY; unused-port confirmation and separate deployment authorization required
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D1 FUTURE CORE ADDITION - ONLY AFTER APPROVED PORT CONFIRMATION ===
+interface GigabitEthernet0/2
+ shutdown
+ no switchport
+ description TO_HQ-E
+ ip address 10.100.0.38 255.255.255.252
+ no shutdown
+!
+router ospf 1
+ no passive-interface GigabitEthernet0/2
+ network 10.100.0.36 0.0.0.3 area 0
+!
+!
+end

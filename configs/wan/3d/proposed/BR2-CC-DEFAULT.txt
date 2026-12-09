@@ -1,0 +1,10 @@
+! BR2-CC DEFAULT ADDONLY - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === D4 LOCAL DEFAULT - AFTER WAN UP AND PAT CONFIG ACCEPTED ===
+configure terminal
+ip route 0.0.0.0 0.0.0.0 10.100.1.5
+end
+!

@@ -1,0 +1,79 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/branches/3c/proposed/BR1-CC.txt
+! Proposed ports: verify actual model/ports before import.
+! Gate: SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === C1 LOCAL LINKS VLAN STP - ALL THREE DEVICES OF THIS BRANCH ===
+hostname BR1-CC
+ip routing
+spanning-tree mode rapid-pvst
+vlan 10
+ name BR_VLAN10
+!
+spanning-tree vlan 10 priority 24576
+vlan 20
+ name BR_VLAN20
+!
+spanning-tree vlan 20 priority 24576
+vlan 60
+ name BR_VLAN60
+!
+spanning-tree vlan 60 priority 24576
+vlan 80
+ name BR_VLAN80
+!
+spanning-tree vlan 80 priority 24576
+interface GigabitEthernet0/1
+ shutdown
+ no switchport
+ description TO_BR1-E
+ ip address 10.100.1.2 255.255.255.252
+ no shutdown
+!
+interface FastEthernet0/1
+ shutdown
+ description TRUNK_TO_BR1-AS
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 10,20,60,80
+ no shutdown
+!
+!
+! === C2 SVI LOOPBACK OSPF AREA 0 - EDGE AND COLLAPSED CORE ===
+interface Vlan10
+ ip address 10.20.0.1 255.255.255.0
+ no shutdown
+!
+interface Vlan20
+ ip address 10.20.1.1 255.255.255.128
+ no shutdown
+!
+interface Vlan60
+ ip address 10.20.2.1 255.255.255.0
+ no shutdown
+!
+interface Vlan80
+ ip address 10.20.1.129 255.255.255.192
+ no shutdown
+!
+interface Loopback0
+ ip address 10.100.2.12 255.255.255.255
+!
+router ospf 1
+ router-id 10.100.2.12
+ passive-interface Loopback0
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan60
+ passive-interface Vlan80
+ network 10.100.2.12 0.0.0.0 area 0
+ network 10.100.1.0 0.0.0.3 area 0
+ network 10.20.0.0 0.0.0.255 area 0
+ network 10.20.1.0 0.0.0.127 area 0
+ network 10.20.2.0 0.0.0.255 area 0
+ network 10.20.1.128 0.0.0.63 area 0
+!
+!
+end

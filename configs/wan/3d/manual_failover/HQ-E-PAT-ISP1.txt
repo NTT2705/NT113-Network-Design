@@ -1,0 +1,12 @@
+! HQ-E MANUAL PAT SELECTION - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! Requires base D3; stop flows/clear translations before changing overload.
+! === D3SWITCH MANUAL PAT CHANGE - NOT AUTOMATIC FAILOVER ===
+configure terminal
+no ip nat inside source list NAT_HQ interface Serial0/3/1 overload
+ip nat inside source list NAT_HQ interface Serial0/3/0 overload
+end
+!

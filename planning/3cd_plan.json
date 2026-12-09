@@ -1,0 +1,682 @@
+{
+  "source": "context/NT113_Moc_03B_Context_P6.md",
+  "source_sha256": "45544620f1b30b84185a31c5f2c0a2233a8d34033bca45c1ef0af22e86a1d1e5",
+  "status": "WAN_CABLING_DCE_CONFIRMED_BASIC_BGP_PROFILE",
+  "branches": [
+    {
+      "id": 1,
+      "x": 20,
+      "edge": "BR1-E",
+      "cc": "BR1-CC",
+      "access": "BR1-AS",
+      "block": "10.20.0.0/22",
+      "edge_loopback": "10.100.2.11",
+      "cc_loopback": "10.100.2.12",
+      "vlans": [
+        {
+          "id": 10,
+          "purpose": "Kinh doanh – VH",
+          "subnet": "10.20.0.0/24",
+          "gateway": "10.20.0.1"
+        },
+        {
+          "id": 20,
+          "purpose": "Hành chính – HT",
+          "subnet": "10.20.1.0/25",
+          "gateway": "10.20.1.1"
+        },
+        {
+          "id": 60,
+          "purpose": "Voice",
+          "subnet": "10.20.2.0/24",
+          "gateway": "10.20.2.1"
+        },
+        {
+          "id": 80,
+          "purpose": "Quản trị",
+          "subnet": "10.20.1.128/26",
+          "gateway": "10.20.1.129"
+        }
+      ],
+      "endpoints": [
+        {
+          "name": "BR1-PC10",
+          "vlan": 10,
+          "address": "10.20.0.10/24",
+          "gateway": "10.20.0.1"
+        },
+        {
+          "name": "BR1-PC20",
+          "vlan": 20,
+          "address": "10.20.1.10/25",
+          "gateway": "10.20.1.1"
+        }
+      ],
+      "phone_reserved_port": "FastEthernet0/4"
+    },
+    {
+      "id": 2,
+      "x": 30,
+      "edge": "BR2-E",
+      "cc": "BR2-CC",
+      "access": "BR2-AS",
+      "block": "10.30.0.0/22",
+      "edge_loopback": "10.100.2.21",
+      "cc_loopback": "10.100.2.22",
+      "vlans": [
+        {
+          "id": 10,
+          "purpose": "Kinh doanh – VH",
+          "subnet": "10.30.0.0/24",
+          "gateway": "10.30.0.1"
+        },
+        {
+          "id": 20,
+          "purpose": "Hành chính – HT",
+          "subnet": "10.30.1.0/25",
+          "gateway": "10.30.1.1"
+        },
+        {
+          "id": 60,
+          "purpose": "Voice",
+          "subnet": "10.30.2.0/24",
+          "gateway": "10.30.2.1"
+        },
+        {
+          "id": 80,
+          "purpose": "Quản trị",
+          "subnet": "10.30.1.128/26",
+          "gateway": "10.30.1.129"
+        }
+      ],
+      "endpoints": [
+        {
+          "name": "BR2-PC10",
+          "vlan": 10,
+          "address": "10.30.0.10/24",
+          "gateway": "10.30.0.1"
+        },
+        {
+          "name": "BR2-PC20",
+          "vlan": 20,
+          "address": "10.30.1.10/25",
+          "gateway": "10.30.1.1"
+        }
+      ],
+      "phone_reserved_port": "FastEthernet0/4"
+    },
+    {
+      "id": 3,
+      "x": 40,
+      "edge": "BR3-E",
+      "cc": "BR3-CC",
+      "access": "BR3-AS",
+      "block": "10.40.0.0/22",
+      "edge_loopback": "10.100.2.31",
+      "cc_loopback": "10.100.2.32",
+      "vlans": [
+        {
+          "id": 10,
+          "purpose": "Kinh doanh – VH",
+          "subnet": "10.40.0.0/24",
+          "gateway": "10.40.0.1"
+        },
+        {
+          "id": 20,
+          "purpose": "Hành chính – HT",
+          "subnet": "10.40.1.0/25",
+          "gateway": "10.40.1.1"
+        },
+        {
+          "id": 60,
+          "purpose": "Voice",
+          "subnet": "10.40.2.0/24",
+          "gateway": "10.40.2.1"
+        },
+        {
+          "id": 80,
+          "purpose": "Quản trị",
+          "subnet": "10.40.1.128/26",
+          "gateway": "10.40.1.129"
+        }
+      ],
+      "endpoints": [
+        {
+          "name": "BR3-PC10",
+          "vlan": 10,
+          "address": "10.40.0.10/24",
+          "gateway": "10.40.0.1"
+        },
+        {
+          "name": "BR3-PC20",
+          "vlan": 20,
+          "address": "10.40.1.10/25",
+          "gateway": "10.40.1.1"
+        }
+      ],
+      "phone_reserved_port": "FastEthernet0/4"
+    }
+  ],
+  "devices": {
+    "BR1-E": {
+      "model": "2911",
+      "role": "branch_edge",
+      "hwic_2t_modules": 1,
+      "hwic_2t_slots": [
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "BR1-CC": {
+      "model": "3560-24PS",
+      "role": "collapsed_core",
+      "hwic_2t_modules": 0
+    },
+    "BR1-AS": {
+      "model": "2960-24TT",
+      "role": "access",
+      "hwic_2t_modules": 0
+    },
+    "BR1-PC10": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "BR1-PC20": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "BR2-E": {
+      "model": "2911",
+      "role": "branch_edge",
+      "hwic_2t_modules": 1,
+      "hwic_2t_slots": [
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "BR2-CC": {
+      "model": "3560-24PS",
+      "role": "collapsed_core",
+      "hwic_2t_modules": 0
+    },
+    "BR2-AS": {
+      "model": "2960-24TT",
+      "role": "access",
+      "hwic_2t_modules": 0
+    },
+    "BR2-PC10": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "BR2-PC20": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "BR3-E": {
+      "model": "2911",
+      "role": "branch_edge",
+      "hwic_2t_modules": 1,
+      "hwic_2t_slots": [
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "BR3-CC": {
+      "model": "3560-24PS",
+      "role": "collapsed_core",
+      "hwic_2t_modules": 0
+    },
+    "BR3-AS": {
+      "model": "2960-24TT",
+      "role": "access",
+      "hwic_2t_modules": 0
+    },
+    "BR3-PC10": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "BR3-PC20": {
+      "model": "PC-PT",
+      "role": "endpoint",
+      "hwic_2t_modules": 0
+    },
+    "HQ-E": {
+      "model": "2911",
+      "role": "hq_edge",
+      "hwic_2t_modules": 1,
+      "hwic_2t_slots": [
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "ISP1": {
+      "model": "2911",
+      "role": "isp",
+      "hwic_2t_modules": 2,
+      "hwic_2t_slots": [
+        2,
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/2/0",
+        "Serial0/2/1",
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "ISP2": {
+      "model": "2911",
+      "role": "isp",
+      "hwic_2t_modules": 1,
+      "hwic_2t_slots": [
+        3
+      ],
+      "hardware_confirmed": true,
+      "serial_inventory": [
+        "Serial0/3/0",
+        "Serial0/3/1"
+      ]
+    },
+    "HQ-C1": {
+      "model": "3560-24PS",
+      "role": "existing_hq_core",
+      "hwic_2t_modules": 0
+    },
+    "HQ-C2": {
+      "model": "3560-24PS",
+      "role": "existing_hq_core",
+      "hwic_2t_modules": 0
+    }
+  },
+  "links": [
+    {
+      "id": "BR1-AS--BR1-PC10",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR1-AS",
+      "ap": "FastEthernet0/2",
+      "b": "BR1-PC10",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 10
+    },
+    {
+      "id": "BR1-AS--BR1-PC20",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR1-AS",
+      "ap": "FastEthernet0/3",
+      "b": "BR1-PC20",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 20
+    },
+    {
+      "id": "BR1-E--BR1-CC",
+      "stage": "3c",
+      "kind": "routed",
+      "a": "BR1-E",
+      "ap": "GigabitEthernet0/0",
+      "b": "BR1-CC",
+      "bp": "GigabitEthernet0/1",
+      "confirmed": false,
+      "subnet": "10.100.1.0/30",
+      "aip": "10.100.1.1",
+      "bip": "10.100.1.2"
+    },
+    {
+      "id": "BR1-CC--BR1-AS",
+      "stage": "3c",
+      "kind": "trunk",
+      "a": "BR1-CC",
+      "ap": "FastEthernet0/1",
+      "b": "BR1-AS",
+      "bp": "FastEthernet0/1",
+      "confirmed": false,
+      "vlans": [
+        10,
+        20,
+        60,
+        80
+      ]
+    },
+    {
+      "id": "BR2-AS--BR2-PC10",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR2-AS",
+      "ap": "FastEthernet0/2",
+      "b": "BR2-PC10",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 10
+    },
+    {
+      "id": "BR2-AS--BR2-PC20",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR2-AS",
+      "ap": "FastEthernet0/3",
+      "b": "BR2-PC20",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 20
+    },
+    {
+      "id": "BR2-E--BR2-CC",
+      "stage": "3c",
+      "kind": "routed",
+      "a": "BR2-E",
+      "ap": "GigabitEthernet0/0",
+      "b": "BR2-CC",
+      "bp": "GigabitEthernet0/1",
+      "confirmed": false,
+      "subnet": "10.100.1.4/30",
+      "aip": "10.100.1.5",
+      "bip": "10.100.1.6"
+    },
+    {
+      "id": "BR2-CC--BR2-AS",
+      "stage": "3c",
+      "kind": "trunk",
+      "a": "BR2-CC",
+      "ap": "FastEthernet0/1",
+      "b": "BR2-AS",
+      "bp": "FastEthernet0/1",
+      "confirmed": false,
+      "vlans": [
+        10,
+        20,
+        60,
+        80
+      ]
+    },
+    {
+      "id": "BR3-AS--BR3-PC10",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR3-AS",
+      "ap": "FastEthernet0/2",
+      "b": "BR3-PC10",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 10
+    },
+    {
+      "id": "BR3-AS--BR3-PC20",
+      "stage": "3c",
+      "kind": "endpoint",
+      "a": "BR3-AS",
+      "ap": "FastEthernet0/3",
+      "b": "BR3-PC20",
+      "bp": "FastEthernet0",
+      "confirmed": false,
+      "vlan": 20
+    },
+    {
+      "id": "BR3-E--BR3-CC",
+      "stage": "3c",
+      "kind": "routed",
+      "a": "BR3-E",
+      "ap": "GigabitEthernet0/0",
+      "b": "BR3-CC",
+      "bp": "GigabitEthernet0/1",
+      "confirmed": false,
+      "subnet": "10.100.1.8/30",
+      "aip": "10.100.1.9",
+      "bip": "10.100.1.10"
+    },
+    {
+      "id": "BR3-CC--BR3-AS",
+      "stage": "3c",
+      "kind": "trunk",
+      "a": "BR3-CC",
+      "ap": "FastEthernet0/1",
+      "b": "BR3-AS",
+      "bp": "FastEthernet0/1",
+      "confirmed": false,
+      "vlans": [
+        10,
+        20,
+        60,
+        80
+      ]
+    },
+    {
+      "id": "HQ-E--HQ-C1",
+      "stage": "3d",
+      "kind": "routed",
+      "a": "HQ-E",
+      "ap": "GigabitEthernet0/0",
+      "b": "HQ-C1",
+      "bp": "GigabitEthernet0/2",
+      "confirmed": false,
+      "subnet": "10.100.0.36/30",
+      "aip": "10.100.0.37",
+      "bip": "10.100.0.38"
+    },
+    {
+      "id": "HQ-E--HQ-C2",
+      "stage": "3d",
+      "kind": "routed",
+      "a": "HQ-E",
+      "ap": "GigabitEthernet0/1",
+      "b": "HQ-C2",
+      "bp": "GigabitEthernet0/2",
+      "confirmed": false,
+      "subnet": "10.100.0.40/30",
+      "aip": "10.100.0.41",
+      "bip": "10.100.0.42"
+    },
+    {
+      "id": "HQ-E--ISP1",
+      "stage": "3d",
+      "kind": "wan",
+      "a": "HQ-E",
+      "ap": "Serial0/3/0",
+      "b": "ISP1",
+      "bp": "Serial0/2/0",
+      "confirmed": true,
+      "subnet": "192.0.2.0/30",
+      "aip": "192.0.2.2",
+      "bip": "192.0.2.1",
+      "dce": "ISP1",
+      "serial_ports_confirmed": true,
+      "dce_confirmed": true,
+      "dce_type": "V.35"
+    },
+    {
+      "id": "HQ-E--ISP2",
+      "stage": "3d",
+      "kind": "wan",
+      "a": "HQ-E",
+      "ap": "Serial0/3/1",
+      "b": "ISP2",
+      "bp": "Serial0/3/0",
+      "confirmed": true,
+      "subnet": "198.51.100.0/30",
+      "aip": "198.51.100.2",
+      "bip": "198.51.100.1",
+      "dce": "ISP2",
+      "serial_ports_confirmed": true,
+      "dce_confirmed": true,
+      "dce_type": "V.35"
+    },
+    {
+      "id": "BR1-E--ISP1",
+      "stage": "3d",
+      "kind": "wan",
+      "a": "BR1-E",
+      "ap": "Serial0/3/0",
+      "b": "ISP1",
+      "bp": "Serial0/2/1",
+      "confirmed": true,
+      "subnet": "203.0.113.0/30",
+      "aip": "203.0.113.2",
+      "bip": "203.0.113.1",
+      "dce": "ISP1",
+      "serial_ports_confirmed": true,
+      "dce_confirmed": true,
+      "dce_type": "V.35"
+    },
+    {
+      "id": "BR2-E--ISP1",
+      "stage": "3d",
+      "kind": "wan",
+      "a": "BR2-E",
+      "ap": "Serial0/3/0",
+      "b": "ISP1",
+      "bp": "Serial0/3/0",
+      "confirmed": true,
+      "subnet": "203.0.113.4/30",
+      "aip": "203.0.113.6",
+      "bip": "203.0.113.5",
+      "dce": "ISP1",
+      "serial_ports_confirmed": true,
+      "dce_confirmed": true,
+      "dce_type": "V.35"
+    },
+    {
+      "id": "BR3-E--ISP1",
+      "stage": "3d",
+      "kind": "wan",
+      "a": "BR3-E",
+      "ap": "Serial0/3/0",
+      "b": "ISP1",
+      "bp": "Serial0/3/1",
+      "confirmed": true,
+      "subnet": "203.0.113.8/30",
+      "aip": "203.0.113.10",
+      "bip": "203.0.113.9",
+      "dce": "ISP1",
+      "serial_ports_confirmed": true,
+      "dce_confirmed": true,
+      "dce_type": "V.35"
+    },
+    {
+      "id": "ISP1--ISP2",
+      "stage": "3d",
+      "kind": "provider",
+      "a": "ISP1",
+      "ap": "GigabitEthernet0/0",
+      "b": "ISP2",
+      "bp": "GigabitEthernet0/0",
+      "confirmed": false,
+      "subnet": "198.18.0.0/30",
+      "aip": "198.18.0.1",
+      "bip": "198.18.0.2"
+    }
+  ],
+  "lab_additions": {
+    "isp_interconnect": "198.18.0.0/30",
+    "ISP1_probe": "198.18.1.1/32",
+    "ISP2_probe": "198.18.2.1/32"
+  },
+  "capability_status": {
+    "3c_l3_stp_ospf": "pending",
+    "3d_serial_modules": "confirmed_user_report_pt_8_2_2",
+    "3d_bgp_policy": "advanced_prefix_list_route_map_unsupported",
+    "3d_nat_route_map": "unsupported",
+    "3d_basic_bgp": "router_bgp_and_neighbor_remote_as_accepted",
+    "3d_pat_overload": "numbered_acl_gigabit_interface_overload_cli_accepted_named_acl_serial_and_runtime_pending",
+    "3d_network_default": "documented_local_help_runtime_pending"
+  },
+  "hq_edge_loopback": "10.100.2.7",
+  "asns": {
+    "HQ-E": 65000,
+    "ISP1": 65001,
+    "ISP2": 65002
+  },
+  "vpn_reserved": [
+    {
+      "branch": "BR1",
+      "primary": "10.100.3.0/30",
+      "secondary": "10.100.3.4/30",
+      "costs": [
+        10,
+        100
+      ]
+    },
+    {
+      "branch": "BR2",
+      "primary": "10.100.3.8/30",
+      "secondary": "10.100.3.12/30",
+      "costs": [
+        10,
+        100
+      ]
+    },
+    {
+      "branch": "BR3",
+      "primary": "10.100.3.16/30",
+      "secondary": "10.100.3.20/30",
+      "costs": [
+        10,
+        100
+      ]
+    }
+  ],
+  "hardware_evidence": {
+    "source": "User reports Packet Tracer screenshots; no independent image inspection by assistant",
+    "date": "2026-12-03",
+    "routers": 6,
+    "model": "2911",
+    "hwic_2t_modules": 7,
+    "cabling_confirmed": true,
+    "dce_dte_confirmed": true,
+    "bgp_nat_confirmed": false
+  },
+  "deployment_profile": "PT_BASIC_SINGLE_ACTIVE_BGP_MANUAL_PAT",
+  "capability_evidence": {
+    "source": "User report of dedicated PT 8.2.2 / Cisco 2911 PoC; no raw CLI attached",
+    "accepted": [
+      "router bgp 65000",
+      "neighbor 192.0.2.1 remote-as 65001",
+      "ip nat inside source list ? (number/name)",
+      "ip nat inside source ? (list/static)",
+      "ip nat inside source list 1 interface GigabitEthernet0/0 overload (accepted without error)"
+    ],
+    "unsupported": [
+      "ip prefix-list",
+      "neighbor prefix-list",
+      "neighbor route-map",
+      "route-map TEST permit 10",
+      "ip nat inside source route-map"
+    ],
+    "pending": [
+      "network 0.0.0.0 mask 0.0.0.0 runtime",
+      "no neighbor remote-as runtime",
+      "named ACL NAT_HQ/NAT_BRANCH with Serial interface overload and PC PAT translations",
+      "BGP Established and manual failover"
+    ],
+    "confirmed_dce_ports": [
+      "ISP1 Serial0/2/0",
+      "ISP1 Serial0/2/1",
+      "ISP1 Serial0/3/0",
+      "ISP1 Serial0/3/1",
+      "ISP2 Serial0/3/0"
+    ]
+  }
+}

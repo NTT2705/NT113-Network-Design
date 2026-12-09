@@ -1,0 +1,10 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/proposed/BR3-CC-DEFAULT.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: Only after WAN/BGP/public probes and D3 PAT syntax/roles accepted; then test PC NAT
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D4 LOCAL DEFAULT - AFTER WAN UP AND PAT CONFIG ACCEPTED ===
+ip route 0.0.0.0 0.0.0.0 10.100.1.9
+!
+end

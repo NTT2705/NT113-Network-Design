@@ -1,0 +1,49 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/proposed/HQ-E.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D1 PORTS AND PRIVATE OSPF - NO DEFAULT YET ===
+hostname HQ-E
+interface GigabitEthernet0/0
+ shutdown
+ description TO_HQ-C1
+ ip address 10.100.0.37 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+ description TO_HQ-C2
+ ip address 10.100.0.41 255.255.255.252
+ no shutdown
+!
+interface Serial0/3/0
+ shutdown
+ description TO_ISP1
+ ip address 192.0.2.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+!
+interface Serial0/3/1
+ shutdown
+ description TO_ISP2
+ ip address 198.51.100.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+!
+interface Loopback0
+ ip address 10.100.2.7 255.255.255.255
+!
+router ospf 1
+ router-id 10.100.2.7
+ passive-interface Loopback0
+ network 10.100.2.7 0.0.0.0 area 0
+ network 10.100.0.36 0.0.0.3 area 0
+ network 10.100.0.40 0.0.0.3 area 0
+!
+ip route 10.0.0.0 255.0.0.0 Null0 254
+ip route 172.16.0.0 255.240.0.0 Null0 254
+ip route 192.168.0.0 255.255.0.0 Null0 254
+!
+end

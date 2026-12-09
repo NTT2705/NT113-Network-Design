@@ -1,0 +1,49 @@
+! BR3-AS - 3C - OFFLINE DRAFT - PROPOSED PORTS
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === C1 LOCAL LINKS VLAN STP - ALL THREE DEVICES OF THIS BRANCH ===
+configure terminal
+hostname BR3-AS
+spanning-tree mode rapid-pvst
+vlan 10
+ name BR_VLAN10
+ exit
+spanning-tree vlan 10 priority 32768
+vlan 20
+ name BR_VLAN20
+ exit
+spanning-tree vlan 20 priority 32768
+vlan 60
+ name BR_VLAN60
+ exit
+spanning-tree vlan 60 priority 32768
+vlan 80
+ name BR_VLAN80
+ exit
+spanning-tree vlan 80 priority 32768
+interface FastEthernet0/2
+ description ENDPOINT_BR3-PC10
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+interface FastEthernet0/3
+ description ENDPOINT_BR3-PC20
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+interface FastEthernet0/1
+ shutdown
+ description TRUNK_TO_BR3-CC
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 10,20,60,80
+ no shutdown
+ exit
+end
+!
+! C3: set PC static IPs from endpoint_ip.md, then run CHECKLIST.md.
+! No WAN/NAT/default route/DHCP/voice services in 3C.

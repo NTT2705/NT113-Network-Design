@@ -1,0 +1,41 @@
+! BR1-E WAN ADDONLY - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === D1 BRANCH WAN AND UNDERLAY - APPLY AFTER 3C ===
+configure terminal
+interface Serial0/3/0
+ shutdown
+ description TO_ISP1
+ ip address 203.0.113.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 10.0.0.0 255.0.0.0 Null0 254
+ip route 172.16.0.0 255.240.0.0 Null0 254
+ip route 192.168.0.0 255.255.0.0 Null0 254
+ip route 192.0.2.2 255.255.255.255 Serial0/3/0 203.0.113.1
+ip route 192.0.2.2 255.255.255.255 Null0 254
+ip route 198.51.100.2 255.255.255.255 Serial0/3/0 203.0.113.1
+ip route 198.51.100.2 255.255.255.255 Null0 254
+end
+!
+! === D3 BRANCH PAT - PRIVATE DESTINATIONS EXEMPT ===
+configure terminal
+ip access-list extended NAT_BRANCH
+ deny ip 10.20.0.0 0.0.3.255 10.0.0.0 0.255.255.255
+ deny ip 10.20.0.0 0.0.3.255 172.16.0.0 0.15.255.255
+ deny ip 10.20.0.0 0.0.3.255 192.168.0.0 0.0.255.255
+ permit ip 10.20.0.0 0.0.3.255 any
+ exit
+interface GigabitEthernet0/0
+ ip nat inside
+ exit
+interface Serial0/3/0
+ ip nat outside
+ exit
+ip nat inside source list NAT_BRANCH interface Serial0/3/0 overload
+end
+!

@@ -1,0 +1,13 @@
+! HQ-E MANUAL BGP SELECTION - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === D2SWITCH ONE ACTIVE NEIGHBOR - REMOVE OLD BEFORE ADDING NEW ===
+configure terminal
+router bgp 65000
+ no neighbor 192.0.2.1 remote-as 65001
+ neighbor 198.51.100.1 remote-as 65002
+ exit
+end
+!

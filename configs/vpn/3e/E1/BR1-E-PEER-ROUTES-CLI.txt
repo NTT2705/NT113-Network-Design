@@ -1,0 +1,10 @@
+! E1 CONDITIONAL ADD-ONLY - BR1-E - privileged EXEC (#)
+! Read UNDERLAY.md first. Apply only if preferred peer routes are missing/inactive
+! and Serial0/3/0 + connected ISP1 next-hop 203.0.113.1 are verified reachable.
+! No VPN, NAT, private route, interface or default-route changes. No auto-save.
+configure terminal
+ip route 192.0.2.2 255.255.255.255 203.0.113.1
+ip route 198.51.100.2 255.255.255.255 203.0.113.1
+end
+show ip route 192.0.2.2
+show ip route 198.51.100.2

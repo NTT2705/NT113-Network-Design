@@ -1,0 +1,44 @@
+! ISP2 - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === D1 PUBLIC UNDERLAY - DCE CLOCK MUST MATCH CABLE ===
+configure terminal
+hostname ISP2
+interface Serial0/3/0
+ shutdown
+ description TO_HQ-E
+ ip address 198.51.100.1 255.255.255.252
+ encapsulation hdlc
+ clock rate 64000
+ no shutdown
+ exit
+interface GigabitEthernet0/0
+ shutdown
+ description TO_ISP1
+ ip address 198.18.0.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback100
+ ip address 198.18.2.1 255.255.255.255
+ exit
+ip route 192.0.2.0 255.255.255.252 198.18.0.1
+ip route 203.0.113.0 255.255.255.252 198.18.0.1
+ip route 203.0.113.4 255.255.255.252 198.18.0.1
+ip route 203.0.113.8 255.255.255.252 198.18.0.1
+ip route 198.18.1.1 255.255.255.255 198.18.0.1
+end
+!
+! Provider default is intentionally originated for the simulated public lab only.
+! This is not evidence of real Internet connectivity or upstream failure detection.
+! === D2 PROVIDER EBGP - DEFAULT ONLY ===
+configure terminal
+ip route 0.0.0.0 0.0.0.0 Null0 254
+router bgp 65002
+ bgp router-id 198.18.2.1
+ network 0.0.0.0 mask 0.0.0.0
+ neighbor 198.51.100.2 remote-as 65000
+ exit
+end
+!

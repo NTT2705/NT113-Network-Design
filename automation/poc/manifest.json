@@ -1,0 +1,58 @@
+{
+  "status": "OFFLINE_ONLY_NOT_GUI_TESTED",
+  "device": "BR1-E",
+  "model": "2911",
+  "test_file": "NT113_AUTOMATION_POC.pkt",
+  "test_path": "D:\\NT113_Workspace\\automation\\test\\NT113_AUTOMATION_POC.pkt",
+  "source": "configs\\branches\\3c\\proposed\\BR1-E.txt",
+  "source_sha256": "3a0f57c5af5b8e78dbcababbeecdc04ae584eadcd6cf704deb177866bac3b346",
+  "plan_sha256": "748ae3cd36dd27c9acf4434416d4335cd77f7e397142b49b228d33516355b25f",
+  "phases": {
+    "C1": [
+      "configure terminal",
+      "hostname BR1-E",
+      "interface GigabitEthernet0/0",
+      " shutdown",
+      " description TO_BR1-CC",
+      " ip address 10.100.1.1 255.255.255.252",
+      " no shutdown",
+      " exit",
+      "end"
+    ],
+    "C2": [
+      "configure terminal",
+      "interface Loopback0",
+      " ip address 10.100.2.11 255.255.255.255",
+      " exit",
+      "router ospf 1",
+      " router-id 10.100.2.11",
+      " passive-interface Loopback0",
+      " network 10.100.2.11 0.0.0.0 area 0",
+      " network 10.100.1.0 0.0.0.3 area 0",
+      " exit",
+      "end"
+    ]
+  },
+  "router_checks": [
+    "show running-config",
+    "show ip interface brief",
+    "show ip protocols",
+    "show ip ospf",
+    "show ip ospf neighbor",
+    "ping 10.100.2.11"
+  ],
+  "pc": {
+    "device": "BR1-PC10",
+    "ip": "10.20.0.10",
+    "mask": "255.255.255.0",
+    "gateway": "10.20.0.1",
+    "dns": "",
+    "port": "FastEthernet0"
+  },
+  "pc_checks": [
+    "ipconfig",
+    "ping 10.20.0.10"
+  ],
+  "full_branch_checks_source": "configs/branches/3c/checks/BR1-E-SHOW.txt",
+  "pc_stage_gate": "Only after BR1-E PoC is reviewed as successful; no batch mode."
+}

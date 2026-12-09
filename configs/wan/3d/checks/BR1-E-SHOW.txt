@@ -1,0 +1,8 @@
+show ip interface brief
+show ip route
+show ip nat translations
+show ip nat statistics
+show access-lists
+show controllers serial 0/3/0
+show interfaces Serial0/3/0
+ping 203.0.113.1

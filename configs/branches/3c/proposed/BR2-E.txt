@@ -1,0 +1,31 @@
+! BR2-E - 3C - OFFLINE DRAFT - PROPOSED PORTS
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! === C1 LOCAL LINKS VLAN STP - ALL THREE DEVICES OF THIS BRANCH ===
+configure terminal
+hostname BR2-E
+interface GigabitEthernet0/0
+ shutdown
+ description TO_BR2-CC
+ ip address 10.100.1.5 255.255.255.252
+ no shutdown
+ exit
+end
+!
+! === C2 SVI LOOPBACK OSPF AREA 0 - EDGE AND COLLAPSED CORE ===
+configure terminal
+interface Loopback0
+ ip address 10.100.2.21 255.255.255.255
+ exit
+router ospf 1
+ router-id 10.100.2.21
+ passive-interface Loopback0
+ network 10.100.2.21 0.0.0.0 area 0
+ network 10.100.1.4 0.0.0.3 area 0
+ exit
+end
+!
+! C3: set PC static IPs from endpoint_ip.md, then run CHECKLIST.md.
+! No WAN/NAT/default route/DHCP/voice services in 3C.

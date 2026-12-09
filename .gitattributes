@@ -1,0 +1,17 @@
+# Preserve original bytes, including CRLF/LF, for historical SHA256 evidence.
+# Do not normalize existing files or run git add --renormalize.
+* -text
+
+# Packet Tracer and archived/document artifacts are binary, not text-mergeable.
+*.pkt binary
+*.pka binary
+*.pkz binary
+*.zip binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+
+# Git LFS is deliberately not enabled: current .pkt checkpoints are small.

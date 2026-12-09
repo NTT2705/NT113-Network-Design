@@ -1,0 +1,66 @@
+! HQ-AB1 - NT113 MOC 3B - OFFLINE, NOT PT VERIFIED
+! Read README.md. Start at privileged EXEC (#); run enable manually from >.
+! Paste ONE phase only. Complete that phase on ALL listed switches first.
+! No automatic save; verify each phase, then copy running-config startup-config.
+!
+! === P0 HOSTNAME ===
+configure terminal
+hostname HQ-AB1
+end
+!
+! === P2 VLAN AND TRUNKS - KEEP TRUNKS DOWN ===
+configure terminal
+vlan 30
+ name VAN_HANH_B
+ exit
+vlan 40
+ name IT_B
+ exit
+vlan 50
+ name QUAN_LY_NS_B
+ exit
+vlan 61
+ name VOICE_B
+ exit
+vlan 81
+ name MANAGEMENT_B
+ exit
+interface FastEthernet0/1
+ shutdown
+ description TRUNK_to_HQ-DB1_Fa0/3
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 30,40,50,61,81
+ exit
+interface FastEthernet0/2
+ shutdown
+ description TRUNK_to_HQ-DB2_Fa0/3
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 30,40,50,61,81
+ exit
+end
+!
+! === P3A STP - COMPLETE ON ALL FOUR DISTRIBUTION AND TWO ACCESS ===
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 30 priority 32768
+spanning-tree vlan 40 priority 32768
+spanning-tree vlan 50 priority 32768
+spanning-tree vlan 61 priority 32768
+spanning-tree vlan 81 priority 32768
+end
+!
+! === P3B ENABLE TRUNKS - ONLY AFTER P3A ON ALL SIX L2 SWITCHES ===
+configure terminal
+interface FastEthernet0/1
+ no shutdown
+ exit
+interface FastEthernet0/2
+ no shutdown
+ exit
+end
+!
+! P4/P5: no routing, HSRP or management IP on this Access switch.
+! P6: confirmed endpoint mapping; paste HQ-AB1-P6.txt after prior phases.
+! Fa0/1 and Fa0/2 MUST remain trunks. No PortFast/BPDU Guard here.

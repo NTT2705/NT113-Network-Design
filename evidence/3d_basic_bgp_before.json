@@ -1,0 +1,1038 @@
+{
+  "plan": {
+    "source": "context/NT113_Moc_03B_Context_P6.md",
+    "source_sha256": "45544620f1b30b84185a31c5f2c0a2233a8d34033bca45c1ef0af22e86a1d1e5",
+    "status": "3D_SERIAL_HARDWARE_CONFIRMED_CABLING_PENDING",
+    "branches": [
+      {
+        "id": 1,
+        "x": 20,
+        "edge": "BR1-E",
+        "cc": "BR1-CC",
+        "access": "BR1-AS",
+        "block": "10.20.0.0/22",
+        "edge_loopback": "10.100.2.11",
+        "cc_loopback": "10.100.2.12",
+        "vlans": [
+          {
+            "id": 10,
+            "purpose": "Kinh doanh – VH",
+            "subnet": "10.20.0.0/24",
+            "gateway": "10.20.0.1"
+          },
+          {
+            "id": 20,
+            "purpose": "Hành chính – HT",
+            "subnet": "10.20.1.0/25",
+            "gateway": "10.20.1.1"
+          },
+          {
+            "id": 60,
+            "purpose": "Voice",
+            "subnet": "10.20.2.0/24",
+            "gateway": "10.20.2.1"
+          },
+          {
+            "id": 80,
+            "purpose": "Quản trị",
+            "subnet": "10.20.1.128/26",
+            "gateway": "10.20.1.129"
+          }
+        ],
+        "endpoints": [
+          {
+            "name": "BR1-PC10",
+            "vlan": 10,
+            "address": "10.20.0.10/24",
+            "gateway": "10.20.0.1"
+          },
+          {
+            "name": "BR1-PC20",
+            "vlan": 20,
+            "address": "10.20.1.10/25",
+            "gateway": "10.20.1.1"
+          }
+        ],
+        "phone_reserved_port": "FastEthernet0/4"
+      },
+      {
+        "id": 2,
+        "x": 30,
+        "edge": "BR2-E",
+        "cc": "BR2-CC",
+        "access": "BR2-AS",
+        "block": "10.30.0.0/22",
+        "edge_loopback": "10.100.2.21",
+        "cc_loopback": "10.100.2.22",
+        "vlans": [
+          {
+            "id": 10,
+            "purpose": "Kinh doanh – VH",
+            "subnet": "10.30.0.0/24",
+            "gateway": "10.30.0.1"
+          },
+          {
+            "id": 20,
+            "purpose": "Hành chính – HT",
+            "subnet": "10.30.1.0/25",
+            "gateway": "10.30.1.1"
+          },
+          {
+            "id": 60,
+            "purpose": "Voice",
+            "subnet": "10.30.2.0/24",
+            "gateway": "10.30.2.1"
+          },
+          {
+            "id": 80,
+            "purpose": "Quản trị",
+            "subnet": "10.30.1.128/26",
+            "gateway": "10.30.1.129"
+          }
+        ],
+        "endpoints": [
+          {
+            "name": "BR2-PC10",
+            "vlan": 10,
+            "address": "10.30.0.10/24",
+            "gateway": "10.30.0.1"
+          },
+          {
+            "name": "BR2-PC20",
+            "vlan": 20,
+            "address": "10.30.1.10/25",
+            "gateway": "10.30.1.1"
+          }
+        ],
+        "phone_reserved_port": "FastEthernet0/4"
+      },
+      {
+        "id": 3,
+        "x": 40,
+        "edge": "BR3-E",
+        "cc": "BR3-CC",
+        "access": "BR3-AS",
+        "block": "10.40.0.0/22",
+        "edge_loopback": "10.100.2.31",
+        "cc_loopback": "10.100.2.32",
+        "vlans": [
+          {
+            "id": 10,
+            "purpose": "Kinh doanh – VH",
+            "subnet": "10.40.0.0/24",
+            "gateway": "10.40.0.1"
+          },
+          {
+            "id": 20,
+            "purpose": "Hành chính – HT",
+            "subnet": "10.40.1.0/25",
+            "gateway": "10.40.1.1"
+          },
+          {
+            "id": 60,
+            "purpose": "Voice",
+            "subnet": "10.40.2.0/24",
+            "gateway": "10.40.2.1"
+          },
+          {
+            "id": 80,
+            "purpose": "Quản trị",
+            "subnet": "10.40.1.128/26",
+            "gateway": "10.40.1.129"
+          }
+        ],
+        "endpoints": [
+          {
+            "name": "BR3-PC10",
+            "vlan": 10,
+            "address": "10.40.0.10/24",
+            "gateway": "10.40.0.1"
+          },
+          {
+            "name": "BR3-PC20",
+            "vlan": 20,
+            "address": "10.40.1.10/25",
+            "gateway": "10.40.1.1"
+          }
+        ],
+        "phone_reserved_port": "FastEthernet0/4"
+      }
+    ],
+    "devices": {
+      "BR1-E": {
+        "model": "2911",
+        "role": "branch_edge",
+        "hwic_2t_modules": 1,
+        "hwic_2t_slots": [
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "BR1-CC": {
+        "model": "3560-24PS",
+        "role": "collapsed_core",
+        "hwic_2t_modules": 0
+      },
+      "BR1-AS": {
+        "model": "2960-24TT",
+        "role": "access",
+        "hwic_2t_modules": 0
+      },
+      "BR1-PC10": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "BR1-PC20": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "BR2-E": {
+        "model": "2911",
+        "role": "branch_edge",
+        "hwic_2t_modules": 1,
+        "hwic_2t_slots": [
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "BR2-CC": {
+        "model": "3560-24PS",
+        "role": "collapsed_core",
+        "hwic_2t_modules": 0
+      },
+      "BR2-AS": {
+        "model": "2960-24TT",
+        "role": "access",
+        "hwic_2t_modules": 0
+      },
+      "BR2-PC10": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "BR2-PC20": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "BR3-E": {
+        "model": "2911",
+        "role": "branch_edge",
+        "hwic_2t_modules": 1,
+        "hwic_2t_slots": [
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "BR3-CC": {
+        "model": "3560-24PS",
+        "role": "collapsed_core",
+        "hwic_2t_modules": 0
+      },
+      "BR3-AS": {
+        "model": "2960-24TT",
+        "role": "access",
+        "hwic_2t_modules": 0
+      },
+      "BR3-PC10": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "BR3-PC20": {
+        "model": "PC-PT",
+        "role": "endpoint",
+        "hwic_2t_modules": 0
+      },
+      "HQ-E": {
+        "model": "2911",
+        "role": "hq_edge",
+        "hwic_2t_modules": 1,
+        "hwic_2t_slots": [
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "ISP1": {
+        "model": "2911",
+        "role": "isp",
+        "hwic_2t_modules": 2,
+        "hwic_2t_slots": [
+          2,
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/2/0",
+          "Serial0/2/1",
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "ISP2": {
+        "model": "2911",
+        "role": "isp",
+        "hwic_2t_modules": 1,
+        "hwic_2t_slots": [
+          3
+        ],
+        "hardware_confirmed": true,
+        "serial_inventory": [
+          "Serial0/3/0",
+          "Serial0/3/1"
+        ]
+      },
+      "HQ-C1": {
+        "model": "3560-24PS",
+        "role": "existing_hq_core",
+        "hwic_2t_modules": 0
+      },
+      "HQ-C2": {
+        "model": "3560-24PS",
+        "role": "existing_hq_core",
+        "hwic_2t_modules": 0
+      }
+    },
+    "links": [
+      {
+        "id": "BR1-AS--BR1-PC10",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR1-AS",
+        "ap": "FastEthernet0/2",
+        "b": "BR1-PC10",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 10
+      },
+      {
+        "id": "BR1-AS--BR1-PC20",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR1-AS",
+        "ap": "FastEthernet0/3",
+        "b": "BR1-PC20",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 20
+      },
+      {
+        "id": "BR1-E--BR1-CC",
+        "stage": "3c",
+        "kind": "routed",
+        "a": "BR1-E",
+        "ap": "GigabitEthernet0/0",
+        "b": "BR1-CC",
+        "bp": "GigabitEthernet0/1",
+        "confirmed": false,
+        "subnet": "10.100.1.0/30",
+        "aip": "10.100.1.1",
+        "bip": "10.100.1.2"
+      },
+      {
+        "id": "BR1-CC--BR1-AS",
+        "stage": "3c",
+        "kind": "trunk",
+        "a": "BR1-CC",
+        "ap": "FastEthernet0/1",
+        "b": "BR1-AS",
+        "bp": "FastEthernet0/1",
+        "confirmed": false,
+        "vlans": [
+          10,
+          20,
+          60,
+          80
+        ]
+      },
+      {
+        "id": "BR2-AS--BR2-PC10",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR2-AS",
+        "ap": "FastEthernet0/2",
+        "b": "BR2-PC10",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 10
+      },
+      {
+        "id": "BR2-AS--BR2-PC20",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR2-AS",
+        "ap": "FastEthernet0/3",
+        "b": "BR2-PC20",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 20
+      },
+      {
+        "id": "BR2-E--BR2-CC",
+        "stage": "3c",
+        "kind": "routed",
+        "a": "BR2-E",
+        "ap": "GigabitEthernet0/0",
+        "b": "BR2-CC",
+        "bp": "GigabitEthernet0/1",
+        "confirmed": false,
+        "subnet": "10.100.1.4/30",
+        "aip": "10.100.1.5",
+        "bip": "10.100.1.6"
+      },
+      {
+        "id": "BR2-CC--BR2-AS",
+        "stage": "3c",
+        "kind": "trunk",
+        "a": "BR2-CC",
+        "ap": "FastEthernet0/1",
+        "b": "BR2-AS",
+        "bp": "FastEthernet0/1",
+        "confirmed": false,
+        "vlans": [
+          10,
+          20,
+          60,
+          80
+        ]
+      },
+      {
+        "id": "BR3-AS--BR3-PC10",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR3-AS",
+        "ap": "FastEthernet0/2",
+        "b": "BR3-PC10",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 10
+      },
+      {
+        "id": "BR3-AS--BR3-PC20",
+        "stage": "3c",
+        "kind": "endpoint",
+        "a": "BR3-AS",
+        "ap": "FastEthernet0/3",
+        "b": "BR3-PC20",
+        "bp": "FastEthernet0",
+        "confirmed": false,
+        "vlan": 20
+      },
+      {
+        "id": "BR3-E--BR3-CC",
+        "stage": "3c",
+        "kind": "routed",
+        "a": "BR3-E",
+        "ap": "GigabitEthernet0/0",
+        "b": "BR3-CC",
+        "bp": "GigabitEthernet0/1",
+        "confirmed": false,
+        "subnet": "10.100.1.8/30",
+        "aip": "10.100.1.9",
+        "bip": "10.100.1.10"
+      },
+      {
+        "id": "BR3-CC--BR3-AS",
+        "stage": "3c",
+        "kind": "trunk",
+        "a": "BR3-CC",
+        "ap": "FastEthernet0/1",
+        "b": "BR3-AS",
+        "bp": "FastEthernet0/1",
+        "confirmed": false,
+        "vlans": [
+          10,
+          20,
+          60,
+          80
+        ]
+      },
+      {
+        "id": "HQ-E--HQ-C1",
+        "stage": "3d",
+        "kind": "routed",
+        "a": "HQ-E",
+        "ap": "GigabitEthernet0/0",
+        "b": "HQ-C1",
+        "bp": "GigabitEthernet0/2",
+        "confirmed": false,
+        "subnet": "10.100.0.36/30",
+        "aip": "10.100.0.37",
+        "bip": "10.100.0.38"
+      },
+      {
+        "id": "HQ-E--HQ-C2",
+        "stage": "3d",
+        "kind": "routed",
+        "a": "HQ-E",
+        "ap": "GigabitEthernet0/1",
+        "b": "HQ-C2",
+        "bp": "GigabitEthernet0/2",
+        "confirmed": false,
+        "subnet": "10.100.0.40/30",
+        "aip": "10.100.0.41",
+        "bip": "10.100.0.42"
+      },
+      {
+        "id": "HQ-E--ISP1",
+        "stage": "3d",
+        "kind": "wan",
+        "a": "HQ-E",
+        "ap": "Serial0/3/0",
+        "b": "ISP1",
+        "bp": "Serial0/2/0",
+        "confirmed": false,
+        "subnet": "192.0.2.0/30",
+        "aip": "192.0.2.2",
+        "bip": "192.0.2.1",
+        "dce": "ISP1",
+        "serial_ports_confirmed": true,
+        "dce_confirmed": false
+      },
+      {
+        "id": "HQ-E--ISP2",
+        "stage": "3d",
+        "kind": "wan",
+        "a": "HQ-E",
+        "ap": "Serial0/3/1",
+        "b": "ISP2",
+        "bp": "Serial0/3/0",
+        "confirmed": false,
+        "subnet": "198.51.100.0/30",
+        "aip": "198.51.100.2",
+        "bip": "198.51.100.1",
+        "dce": "ISP2",
+        "serial_ports_confirmed": true,
+        "dce_confirmed": false
+      },
+      {
+        "id": "BR1-E--ISP1",
+        "stage": "3d",
+        "kind": "wan",
+        "a": "BR1-E",
+        "ap": "Serial0/3/0",
+        "b": "ISP1",
+        "bp": "Serial0/2/1",
+        "confirmed": false,
+        "subnet": "203.0.113.0/30",
+        "aip": "203.0.113.2",
+        "bip": "203.0.113.1",
+        "dce": "ISP1",
+        "serial_ports_confirmed": true,
+        "dce_confirmed": false
+      },
+      {
+        "id": "BR2-E--ISP1",
+        "stage": "3d",
+        "kind": "wan",
+        "a": "BR2-E",
+        "ap": "Serial0/3/0",
+        "b": "ISP1",
+        "bp": "Serial0/3/0",
+        "confirmed": false,
+        "subnet": "203.0.113.4/30",
+        "aip": "203.0.113.6",
+        "bip": "203.0.113.5",
+        "dce": "ISP1",
+        "serial_ports_confirmed": true,
+        "dce_confirmed": false
+      },
+      {
+        "id": "BR3-E--ISP1",
+        "stage": "3d",
+        "kind": "wan",
+        "a": "BR3-E",
+        "ap": "Serial0/3/0",
+        "b": "ISP1",
+        "bp": "Serial0/3/1",
+        "confirmed": false,
+        "subnet": "203.0.113.8/30",
+        "aip": "203.0.113.10",
+        "bip": "203.0.113.9",
+        "dce": "ISP1",
+        "serial_ports_confirmed": true,
+        "dce_confirmed": false
+      },
+      {
+        "id": "ISP1--ISP2",
+        "stage": "3d",
+        "kind": "provider",
+        "a": "ISP1",
+        "ap": "GigabitEthernet0/0",
+        "b": "ISP2",
+        "bp": "GigabitEthernet0/0",
+        "confirmed": false,
+        "subnet": "198.18.0.0/30",
+        "aip": "198.18.0.1",
+        "bip": "198.18.0.2"
+      }
+    ],
+    "lab_additions": {
+      "isp_interconnect": "198.18.0.0/30",
+      "ISP1_probe": "198.18.1.1/32",
+      "ISP2_probe": "198.18.2.1/32"
+    },
+    "capability_status": {
+      "3c_l3_stp_ospf": "pending",
+      "3d_serial_modules": "confirmed_user_report_pt_8_2_2",
+      "3d_bgp_policy": "pending",
+      "3d_nat_route_map": "pending"
+    },
+    "hq_edge_loopback": "10.100.2.7",
+    "asns": {
+      "HQ-E": 65000,
+      "ISP1": 65001,
+      "ISP2": 65002
+    },
+    "vpn_reserved": [
+      {
+        "branch": "BR1",
+        "primary": "10.100.3.0/30",
+        "secondary": "10.100.3.4/30",
+        "costs": [
+          10,
+          100
+        ]
+      },
+      {
+        "branch": "BR2",
+        "primary": "10.100.3.8/30",
+        "secondary": "10.100.3.12/30",
+        "costs": [
+          10,
+          100
+        ]
+      },
+      {
+        "branch": "BR3",
+        "primary": "10.100.3.16/30",
+        "secondary": "10.100.3.20/30",
+        "costs": [
+          10,
+          100
+        ]
+      }
+    ],
+    "hardware_evidence": {
+      "source": "User reports Packet Tracer screenshots; no independent image inspection by assistant",
+      "date": "2026-12-03",
+      "routers": 6,
+      "model": "2911",
+      "hwic_2t_modules": 7,
+      "cabling_confirmed": false,
+      "dce_dte_confirmed": false,
+      "bgp_nat_confirmed": false
+    }
+  },
+  "protected": {
+    "configs/hq/ADVANCED_OPTIONAL.md": "dd3a8bec87fdb354a631c9043a230a3c94bed4184330e53ffacf2071eabadff2",
+    "configs/hq/endpoint_ip.md": "d4dada1e85e7211dad90893ffe3e4f411e64297538603cfcf9f741581fcd571e",
+    "configs/hq/ENDPOINT_TEMPLATE.txt": "0a834985e21a8fefe67a5cd2d0c088aa2e56c00a24305dcbfaffeb4697cdd160",
+    "configs/hq/HQ-AA1-P6.txt": "54bdd15e00681bd4a0b3cf7870e5a8c40a07b77e9e58f8fce4737e0a40988c28",
+    "configs/hq/HQ-AA1.txt": "7f942be7ff98ea4fc4fdb52d167127dbeba3900ffd88b6a8afe62550c8b63af3",
+    "configs/hq/HQ-AB1-P6.txt": "b7bb789f1e38457eb2c9fab7192e8bb676cb143bcd8d75cb2b2aa0127d56c0e9",
+    "configs/hq/HQ-AB1.txt": "78ac3d4d4ebccb6a3d13969a3c3b982babf7f159ec25a84b07d1facfefeee5e7",
+    "configs/hq/HQ-C1.txt": "b6b4fcfeaeab6b753f8b40114286475a1039990a9916d899ef8af9296f4c039b",
+    "configs/hq/HQ-C2.txt": "41d05b932bfec2762af35c440ac61a2fc3345ca5d3fa34cb115fafe7d32e79ca",
+    "configs/hq/HQ-DA1.txt": "d28a2ed2958a5d6446ab2d637751d3b1b4391d5b51f67ff970318505c0ddb817",
+    "configs/hq/HQ-DA2.txt": "ee1835882c4aad9e5e29a8a8e49442979ad4184c33e7ce35959c17b10d5e7806",
+    "configs/hq/HQ-DB1.txt": "68f4e016fd8033aad1d56782c064ee480f2f4f080a20fd52c6bb1a2d48126427",
+    "configs/hq/HQ-DB2.txt": "732a218b31c708c815b2e928aa2c808fd85f07e6fb7ed73535ca7712b4d4156b",
+    "configs/hq/port_map.md": "6392180b1f3d24467c5aec18fcf16ed0744ad74c0116306007c144379351b5ca",
+    "configs/hq/README.md": "ec4916b8b15da845a4389ae2fc4a65c2acd9d1e587e2f6e97e81b1bb2ee69310",
+    "configs/branches/3c/CHECKLIST.md": "caaa998128650e55097f857ebb34c5209576906516915bec65898f3bcba9515b",
+    "configs/branches/3c/devices_ip.md": "0a1dc5b4781acf01440e872b37408f925360a4a8295e00c51ace81ea8d7c91fd",
+    "configs/branches/3c/endpoint_ip.md": "276aa4e686b6946cb5cbeb71b380bd4e139084c9ab483b9d9fdc99aa7829b0f9",
+    "configs/branches/3c/port_map.md": "5bcbb1f8cdbfef1a719c312511d4bcfe6499528d6fa217bca3b838419b1dbd21",
+    "configs/branches/3c/README.md": "41b1265d14c1a9f817454568b8eab3deb3b03824c7eb430258d52abd36c480ae",
+    "configs/branches/3c/checks/BR1-AS-SHOW.txt": "5b6b54bc26726f69f6cded6ff4aefd61b28dfe75dd079226812fa4ba8c421065",
+    "configs/branches/3c/checks/BR1-CC-SHOW.txt": "92b9578cdcedc0aed3cc586eeed04ccc6df9ab0b60556fb0cfe4ac09c007a4cf",
+    "configs/branches/3c/checks/BR1-E-SHOW.txt": "ccd2ce164028ed9c7abb152973f402ceb292214d2e8a921e5f1de7cee99740cf",
+    "configs/branches/3c/checks/BR1-PC10-PING.txt": "45a92355e8a11b663e51528299c2ea035472f50fceb038acaa98618ecf0c642a",
+    "configs/branches/3c/checks/BR1-PC20-PING.txt": "330496144b23ffe527292236a85ce844dd9cbffe3b2e98d230f3e22e17f65f20",
+    "configs/branches/3c/checks/BR2-AS-SHOW.txt": "5b6b54bc26726f69f6cded6ff4aefd61b28dfe75dd079226812fa4ba8c421065",
+    "configs/branches/3c/checks/BR2-CC-SHOW.txt": "92b9578cdcedc0aed3cc586eeed04ccc6df9ab0b60556fb0cfe4ac09c007a4cf",
+    "configs/branches/3c/checks/BR2-E-SHOW.txt": "66253351ac6843645cf437bd163282a1a55a28a8d229038fa8af0456815b7a5a",
+    "configs/branches/3c/checks/BR2-PC10-PING.txt": "f2088438baee9c04820ac1aa8eb358bcbc2e7897d5a26625608c0772a818061b",
+    "configs/branches/3c/checks/BR2-PC20-PING.txt": "19d40df58401a53c77c087867b68384743a6ff43710c057e7ab50e81c8318f6a",
+    "configs/branches/3c/checks/BR3-AS-SHOW.txt": "5b6b54bc26726f69f6cded6ff4aefd61b28dfe75dd079226812fa4ba8c421065",
+    "configs/branches/3c/checks/BR3-CC-SHOW.txt": "92b9578cdcedc0aed3cc586eeed04ccc6df9ab0b60556fb0cfe4ac09c007a4cf",
+    "configs/branches/3c/checks/BR3-E-SHOW.txt": "84071eb13c38e15f3856addfcd21ec5046ac44703d31fefbd45d5a0ce9050b55",
+    "configs/branches/3c/checks/BR3-PC10-PING.txt": "02968516c8721d5f65d5df6e40490d8c1906edc0b467aec1fe1759e676d54e31",
+    "configs/branches/3c/checks/BR3-PC20-PING.txt": "0c7de8d92b168dda58881e3983321226d5675afa34dc94afa98ef6e5f655fde9",
+    "configs/branches/3c/merge/index.json": "d8f9c2b431a91d5b31f8b2419bd2f93e27116384ffaa7492ef4fb7c6db86c639",
+    "configs/branches/3c/merge/port_map.md": "5bcbb1f8cdbfef1a719c312511d4bcfe6499528d6fa217bca3b838419b1dbd21",
+    "configs/branches/3c/merge/README.md": "98c4fdfbe0a4ac3c008580cad52425ee9d1ec77b01413fd219991e4c62b8572a",
+    "configs/branches/3c/proposed/BR1-AS.txt": "70296a7d129fc84c0876520b5812aa819d5637c15f57aec78789549214d73909",
+    "configs/branches/3c/proposed/BR1-CC.txt": "3d227d78cf8a46d4e9bf73e5aea683ac3e8f6a42db0a4d8188d6ab10def52865",
+    "configs/branches/3c/proposed/BR1-E.txt": "3a0f57c5af5b8e78dbcababbeecdc04ae584eadcd6cf704deb177866bac3b346",
+    "configs/branches/3c/proposed/BR2-AS.txt": "29f1b72ca83bb2b46ac8d2df8d76d61a2aaffed41ee36077df8e3b864aab3e21",
+    "configs/branches/3c/proposed/BR2-CC.txt": "a75218d80fbe30424cfbc14e9f32b9e148cd4577166881e9ccae167cfc02244d",
+    "configs/branches/3c/proposed/BR2-E.txt": "d840d6e5fbee3f4fa32abdb472e5e48e893a872612f2e8854f805c797acf87d4",
+    "configs/branches/3c/proposed/BR3-AS.txt": "4a417a7af5336c19f4b10a70aae45c9186eb90fb71e6d412d4d46c4ce1441352",
+    "configs/branches/3c/proposed/BR3-CC.txt": "0ef51c7a18dd373b4cf9111504c188eb3964a38a234ae011f52b9d4de1d4db4b",
+    "configs/branches/3c/proposed/BR3-E.txt": "b8cccafcc656d7e7ccdbaaa8774a15fbadf5ee8cfc3d65330329bfe19acba2e6",
+    "configs/branches/3c/merge/proposed/BR1-AS.txt": "d2c79703069eeadd00c12a091f70c6ac4da6e61928207edcf0723c2843fd8a1b",
+    "configs/branches/3c/merge/proposed/BR1-CC.txt": "f0f258983ec6326fa94fdccb3700ea21fae3ea7f239940fd2ebab070870350ca",
+    "configs/branches/3c/merge/proposed/BR1-E.txt": "32cac5ef6cdc4d98bf5555f631770575851402618794cd29ed0480e8e179a0b0",
+    "configs/branches/3c/merge/proposed/BR2-AS.txt": "eacf13a0f3bb3d6f90d12885d30048d8aa221314168867c62b07cf86ff189ace",
+    "configs/branches/3c/merge/proposed/BR2-CC.txt": "7fa871bcfc13e456448e5302d4b696c1b07453ab692947a2db00169b8db548ad",
+    "configs/branches/3c/merge/proposed/BR2-E.txt": "d3309e5a1111849039a7fce2890ae58503e72bb2d9b6d5c925eb3dc0e87de6af",
+    "configs/branches/3c/merge/proposed/BR3-AS.txt": "e527ef358c93047a619f4723d5db03c26cd828a9eb2135525ba1961c4da64ad9",
+    "configs/branches/3c/merge/proposed/BR3-CC.txt": "0b2068d023ecb8e83d5bdf3a597987c1d6d52c659537c7eda9bf6c40a424b377",
+    "configs/branches/3c/merge/proposed/BR3-E.txt": "de4addb2e7b7027d61e505893a10b32e45be7aee99e97f818c391651e9fe4c59",
+    "configs/branches/3c/merge/vlan_cli/BR1-AS-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "configs/branches/3c/merge/vlan_cli/BR1-CC-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "configs/branches/3c/merge/vlan_cli/BR2-AS-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "configs/branches/3c/merge/vlan_cli/BR2-CC-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "configs/branches/3c/merge/vlan_cli/BR3-AS-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "configs/branches/3c/merge/vlan_cli/BR3-CC-VLAN-CLI.txt": "8bd8325ab8847b5118bd093e8fcaf2e70c6cccf66ffce5316d2a72cdc445c26a",
+    "topology/DoAnThietKeMang.pkt": "ba5168608e154bd4cfa1e590a9d73363829cab5f28ca9aec97f5c31a3e3c9d16",
+    "topology/NT113_AUTOMATION_POC.pkt": "0c023b654b32cef4173fae5b1770aef666855683ed1134e906be272a2737e420",
+    "topology/NT113_Moc03B_HQ_Baseline.pkt": "86f0632b79447249afe9e2c09ca0b049b3cbc5f61383bf6cb828ae32d78b23b2",
+    "topology/NT113_Moc03B_HQ_LAN.pkt": "24c5a0c61976be1de2654cb6631cfc98b1b310363022dfa1e62a66369a3e723e",
+    "topology/NT113_Moc03B_P1_Complete.pkt": "953dffbf15659121b78c7fc15ae5d12aa17bceed26633962154919cb42f944af",
+    "topology/NT113_Moc03B_P5_Completed.pkt": "4f98257c26157e068f76947aee1d92f44733814ac905c4af77ccdc4654ca36e0",
+    "topology/NT113_Moc03C_Branches.pkt": "0c22e81f244935ae1c27f50f5f274c1f5a3b3a133460dee03cc685f363562728",
+    "topology/NT113_Moc03C_Branches_BackUp.pkt": "c65692c504835e468a737a4128685044804d8940208f0c29d1f3ec6f3f2cd224",
+    "topology/NT113_Moc03C_LAN_Baseline.pkt": "a2dca55654786a0071a7417566679a2fe0ebbf8f4b553006f5e1cf0fe48744d5",
+    "topology/NT113_Moc03D_WAN.pkt": "b48c70ebdb24f9fe97b97588a4c4f90d61bd6df1d2addaed068f0f70e92c66b5",
+    "evidence/3cd_preservation.json": "35cf7faea00be7e6eed0cee0c2342695f4b6cc08408d98760fa52cc4079fedd5"
+  },
+  "phases": {
+    "configs/wan/3d/proposed/BR1-CC-DEFAULT.txt": {
+      "D4": [
+        "ip route 0.0.0.0 0.0.0.0 10.100.1.1"
+      ]
+    },
+    "configs/wan/3d/proposed/BR1-E-WAN.txt": {
+      "D1": [
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_ISP1",
+        " ip address 203.0.113.2 255.255.255.252",
+        " encapsulation hdlc",
+        " no shutdown",
+        " exit",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+        "ip route 10.0.0.0 255.0.0.0 Null0 254",
+        "ip route 172.16.0.0 255.240.0.0 Null0 254",
+        "ip route 192.168.0.0 255.255.0.0 Null0 254",
+        "ip route 192.0.2.2 255.255.255.255 Serial0/3/0 203.0.113.1",
+        "ip route 192.0.2.2 255.255.255.255 Null0 254",
+        "ip route 198.51.100.2 255.255.255.255 Serial0/3/0 203.0.113.1",
+        "ip route 198.51.100.2 255.255.255.255 Null0 254"
+      ],
+      "D3": [
+        "ip access-list extended NAT_BRANCH",
+        " deny ip 10.20.0.0 0.0.3.255 10.0.0.0 0.255.255.255",
+        " deny ip 10.20.0.0 0.0.3.255 172.16.0.0 0.15.255.255",
+        " deny ip 10.20.0.0 0.0.3.255 192.168.0.0 0.0.255.255",
+        " permit ip 10.20.0.0 0.0.3.255 any",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " ip nat inside",
+        " exit",
+        "interface Serial0/3/0",
+        " ip nat outside",
+        " exit",
+        "ip nat inside source list NAT_BRANCH interface Serial0/3/0 overload"
+      ]
+    },
+    "configs/wan/3d/proposed/BR2-CC-DEFAULT.txt": {
+      "D4": [
+        "ip route 0.0.0.0 0.0.0.0 10.100.1.5"
+      ]
+    },
+    "configs/wan/3d/proposed/BR2-E-WAN.txt": {
+      "D1": [
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_ISP1",
+        " ip address 203.0.113.6 255.255.255.252",
+        " encapsulation hdlc",
+        " no shutdown",
+        " exit",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.5",
+        "ip route 10.0.0.0 255.0.0.0 Null0 254",
+        "ip route 172.16.0.0 255.240.0.0 Null0 254",
+        "ip route 192.168.0.0 255.255.0.0 Null0 254",
+        "ip route 192.0.2.2 255.255.255.255 Serial0/3/0 203.0.113.5",
+        "ip route 192.0.2.2 255.255.255.255 Null0 254",
+        "ip route 198.51.100.2 255.255.255.255 Serial0/3/0 203.0.113.5",
+        "ip route 198.51.100.2 255.255.255.255 Null0 254"
+      ],
+      "D3": [
+        "ip access-list extended NAT_BRANCH",
+        " deny ip 10.30.0.0 0.0.3.255 10.0.0.0 0.255.255.255",
+        " deny ip 10.30.0.0 0.0.3.255 172.16.0.0 0.15.255.255",
+        " deny ip 10.30.0.0 0.0.3.255 192.168.0.0 0.0.255.255",
+        " permit ip 10.30.0.0 0.0.3.255 any",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " ip nat inside",
+        " exit",
+        "interface Serial0/3/0",
+        " ip nat outside",
+        " exit",
+        "ip nat inside source list NAT_BRANCH interface Serial0/3/0 overload"
+      ]
+    },
+    "configs/wan/3d/proposed/BR3-CC-DEFAULT.txt": {
+      "D4": [
+        "ip route 0.0.0.0 0.0.0.0 10.100.1.9"
+      ]
+    },
+    "configs/wan/3d/proposed/BR3-E-WAN.txt": {
+      "D1": [
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_ISP1",
+        " ip address 203.0.113.10 255.255.255.252",
+        " encapsulation hdlc",
+        " no shutdown",
+        " exit",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.9",
+        "ip route 10.0.0.0 255.0.0.0 Null0 254",
+        "ip route 172.16.0.0 255.240.0.0 Null0 254",
+        "ip route 192.168.0.0 255.255.0.0 Null0 254",
+        "ip route 192.0.2.2 255.255.255.255 Serial0/3/0 203.0.113.9",
+        "ip route 192.0.2.2 255.255.255.255 Null0 254",
+        "ip route 198.51.100.2 255.255.255.255 Serial0/3/0 203.0.113.9",
+        "ip route 198.51.100.2 255.255.255.255 Null0 254"
+      ],
+      "D3": [
+        "ip access-list extended NAT_BRANCH",
+        " deny ip 10.40.0.0 0.0.3.255 10.0.0.0 0.255.255.255",
+        " deny ip 10.40.0.0 0.0.3.255 172.16.0.0 0.15.255.255",
+        " deny ip 10.40.0.0 0.0.3.255 192.168.0.0 0.0.255.255",
+        " permit ip 10.40.0.0 0.0.3.255 any",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " ip nat inside",
+        " exit",
+        "interface Serial0/3/0",
+        " ip nat outside",
+        " exit",
+        "ip nat inside source list NAT_BRANCH interface Serial0/3/0 overload"
+      ]
+    },
+    "configs/wan/3d/proposed/HQ-E.txt": {
+      "D1": [
+        "hostname HQ-E",
+        "interface GigabitEthernet0/0",
+        " shutdown",
+        " description TO_HQ-C1",
+        " ip address 10.100.0.37 255.255.255.252",
+        " no shutdown",
+        " exit",
+        "interface GigabitEthernet0/1",
+        " shutdown",
+        " description TO_HQ-C2",
+        " ip address 10.100.0.41 255.255.255.252",
+        " no shutdown",
+        " exit",
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_ISP1",
+        " ip address 192.0.2.2 255.255.255.252",
+        " encapsulation hdlc",
+        " no shutdown",
+        " exit",
+        "interface Serial0/3/1",
+        " shutdown",
+        " description TO_ISP2",
+        " ip address 198.51.100.2 255.255.255.252",
+        " encapsulation hdlc",
+        " no shutdown",
+        " exit",
+        "interface Loopback0",
+        " ip address 10.100.2.7 255.255.255.255",
+        " exit",
+        "router ospf 1",
+        " router-id 10.100.2.7",
+        " passive-interface Loopback0",
+        " network 10.100.2.7 0.0.0.0 area 0",
+        " network 10.100.0.36 0.0.0.3 area 0",
+        " network 10.100.0.40 0.0.0.3 area 0",
+        " exit",
+        "ip route 10.0.0.0 255.0.0.0 Null0 254",
+        "ip route 172.16.0.0 255.240.0.0 Null0 254",
+        "ip route 192.168.0.0 255.255.0.0 Null0 254"
+      ],
+      "D2": [
+        "ip prefix-list DEFAULT_ONLY seq 5 permit 0.0.0.0/0",
+        "ip prefix-list DENY_ALL seq 5 deny 0.0.0.0/0 le 32",
+        "route-map FROM_ISP1 permit 10",
+        " match ip address prefix-list DEFAULT_ONLY",
+        " set local-preference 200",
+        " exit",
+        "route-map FROM_ISP2 permit 10",
+        " match ip address prefix-list DEFAULT_ONLY",
+        " set local-preference 100",
+        " exit",
+        "router bgp 65000",
+        " bgp router-id 10.100.2.7",
+        " neighbor 192.0.2.1 remote-as 65001",
+        " neighbor 192.0.2.1 prefix-list DEFAULT_ONLY in",
+        " neighbor 192.0.2.1 prefix-list DENY_ALL out",
+        " neighbor 192.0.2.1 route-map FROM_ISP1 in",
+        " neighbor 198.51.100.1 remote-as 65002",
+        " neighbor 198.51.100.1 prefix-list DEFAULT_ONLY in",
+        " neighbor 198.51.100.1 prefix-list DENY_ALL out",
+        " neighbor 198.51.100.1 route-map FROM_ISP2 in",
+        " exit"
+      ],
+      "D3": [
+        "ip access-list extended NAT_HQ",
+        " deny ip 10.10.0.0 0.0.31.255 10.0.0.0 0.255.255.255",
+        " deny ip 10.10.0.0 0.0.31.255 172.16.0.0 0.15.255.255",
+        " deny ip 10.10.0.0 0.0.31.255 192.168.0.0 0.0.255.255",
+        " permit ip 10.10.0.0 0.0.31.255 any",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " ip nat inside",
+        " exit",
+        "interface GigabitEthernet0/1",
+        " ip nat inside",
+        " exit",
+        "interface Serial0/3/0",
+        " ip nat outside",
+        " exit",
+        "route-map NAT_ISP1 permit 10",
+        " match ip address NAT_HQ",
+        " match interface Serial0/3/0",
+        " exit",
+        "ip nat inside source route-map NAT_ISP1 interface Serial0/3/0 overload",
+        "interface Serial0/3/1",
+        " ip nat outside",
+        " exit",
+        "route-map NAT_ISP2 permit 10",
+        " match ip address NAT_HQ",
+        " match interface Serial0/3/1",
+        " exit",
+        "ip nat inside source route-map NAT_ISP2 interface Serial0/3/1 overload"
+      ],
+      "D4": [
+        "router ospf 1",
+        " default-information originate",
+        " exit"
+      ]
+    },
+    "configs/wan/3d/proposed/ISP1.txt": {
+      "D1": [
+        "hostname ISP1",
+        "interface Serial0/2/0",
+        " shutdown",
+        " description TO_HQ-E",
+        " ip address 192.0.2.1 255.255.255.252",
+        " encapsulation hdlc",
+        " clock rate 64000",
+        " no shutdown",
+        " exit",
+        "interface Serial0/2/1",
+        " shutdown",
+        " description TO_BR1-E",
+        " ip address 203.0.113.1 255.255.255.252",
+        " encapsulation hdlc",
+        " clock rate 64000",
+        " no shutdown",
+        " exit",
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_BR2-E",
+        " ip address 203.0.113.5 255.255.255.252",
+        " encapsulation hdlc",
+        " clock rate 64000",
+        " no shutdown",
+        " exit",
+        "interface Serial0/3/1",
+        " shutdown",
+        " description TO_BR3-E",
+        " ip address 203.0.113.9 255.255.255.252",
+        " encapsulation hdlc",
+        " clock rate 64000",
+        " no shutdown",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " shutdown",
+        " description TO_ISP2",
+        " ip address 198.18.0.1 255.255.255.252",
+        " no shutdown",
+        " exit",
+        "interface Loopback100",
+        " ip address 198.18.1.1 255.255.255.255",
+        " exit",
+        "ip route 198.51.100.0 255.255.255.252 198.18.0.2",
+        "ip route 198.18.2.1 255.255.255.255 198.18.0.2"
+      ],
+      "D2": [
+        "ip prefix-list DEFAULT_ONLY seq 5 permit 0.0.0.0/0",
+        "ip prefix-list DENY_ALL seq 5 deny 0.0.0.0/0 le 32",
+        "router bgp 65001",
+        " bgp router-id 198.18.1.1",
+        " neighbor 192.0.2.2 remote-as 65000",
+        " neighbor 192.0.2.2 prefix-list DENY_ALL in",
+        " neighbor 192.0.2.2 prefix-list DEFAULT_ONLY out",
+        " neighbor 192.0.2.2 default-originate",
+        " exit"
+      ]
+    },
+    "configs/wan/3d/proposed/ISP2.txt": {
+      "D1": [
+        "hostname ISP2",
+        "interface Serial0/3/0",
+        " shutdown",
+        " description TO_HQ-E",
+        " ip address 198.51.100.1 255.255.255.252",
+        " encapsulation hdlc",
+        " clock rate 64000",
+        " no shutdown",
+        " exit",
+        "interface GigabitEthernet0/0",
+        " shutdown",
+        " description TO_ISP1",
+        " ip address 198.18.0.2 255.255.255.252",
+        " no shutdown",
+        " exit",
+        "interface Loopback100",
+        " ip address 198.18.2.1 255.255.255.255",
+        " exit",
+        "ip route 192.0.2.0 255.255.255.252 198.18.0.1",
+        "ip route 203.0.113.0 255.255.255.252 198.18.0.1",
+        "ip route 203.0.113.4 255.255.255.252 198.18.0.1",
+        "ip route 203.0.113.8 255.255.255.252 198.18.0.1",
+        "ip route 198.18.1.1 255.255.255.255 198.18.0.1"
+      ],
+      "D2": [
+        "ip prefix-list DEFAULT_ONLY seq 5 permit 0.0.0.0/0",
+        "ip prefix-list DENY_ALL seq 5 deny 0.0.0.0/0 le 32",
+        "router bgp 65002",
+        " bgp router-id 198.18.2.1",
+        " neighbor 198.51.100.2 remote-as 65000",
+        " neighbor 198.51.100.2 prefix-list DENY_ALL in",
+        " neighbor 198.51.100.2 prefix-list DEFAULT_ONLY out",
+        " neighbor 198.51.100.2 default-originate",
+        " exit"
+      ]
+    }
+  }
+}

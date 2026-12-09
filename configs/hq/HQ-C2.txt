@@ -1,0 +1,100 @@
+! HQ-C2 - NT113 MOC 3B - OFFLINE, NOT PT VERIFIED
+! Read README.md. Start at privileged EXEC (#); run enable manually from >.
+! Paste ONE phase only. Complete that phase on ALL listed switches first.
+! No automatic save; verify each phase, then copy running-config startup-config.
+!
+! === P0 HOSTNAME ===
+configure terminal
+hostname HQ-C2
+end
+!
+! === P1A ISOLATE L3 - ALL SIX L3 SWITCHES BEFORE P1B ===
+configure terminal
+interface FastEthernet0/1
+ shutdown
+ exit
+interface FastEthernet0/2
+ shutdown
+ exit
+interface FastEthernet0/3
+ shutdown
+ exit
+interface FastEthernet0/4
+ shutdown
+ exit
+interface FastEthernet0/5
+ shutdown
+ exit
+end
+!
+! === P1B ROUTED PORTS - KEEP DOWN UNTIL ALL ENDS CONVERTED ===
+configure terminal
+ip routing
+interface FastEthernet0/1
+ shutdown
+ no switchport
+ description L3_to_HQ-C1_Fa0/2
+ ip address 10.100.0.2 255.255.255.252
+ exit
+interface FastEthernet0/2
+ shutdown
+ no switchport
+ description L3_to_HQ-DA1_Fa0/2
+ ip address 10.100.0.21 255.255.255.252
+ exit
+interface FastEthernet0/3
+ shutdown
+ no switchport
+ description L3_to_HQ-DA2_Fa0/2
+ ip address 10.100.0.25 255.255.255.252
+ exit
+interface FastEthernet0/4
+ shutdown
+ no switchport
+ description L3_to_HQ-DB1_Fa0/2
+ ip address 10.100.0.29 255.255.255.252
+ exit
+interface FastEthernet0/5
+ shutdown
+ no switchport
+ description L3_to_HQ-DB2_Fa0/2
+ ip address 10.100.0.33 255.255.255.252
+ exit
+end
+!
+! === P1C ENABLE L3 - ONLY AFTER P1B ON ALL SIX ===
+configure terminal
+interface FastEthernet0/1
+ no shutdown
+ exit
+interface FastEthernet0/2
+ no shutdown
+ exit
+interface FastEthernet0/3
+ no shutdown
+ exit
+interface FastEthernet0/4
+ no shutdown
+ exit
+interface FastEthernet0/5
+ no shutdown
+ exit
+end
+!
+! === P5 LOOPBACK AND OSPF AREA 0 - READ OPTIONAL P5B BEFORE ACCEPTANCE ===
+configure terminal
+interface Loopback0
+ ip address 10.100.2.2 255.255.255.255
+ exit
+router ospf 1
+ router-id 10.100.2.2
+ passive-interface Loopback0
+ network 10.100.2.2 0.0.0.0 area 0
+ network 10.100.0.0 0.0.0.3 area 0
+ network 10.100.0.20 0.0.0.3 area 0
+ network 10.100.0.24 0.0.0.3 area 0
+ network 10.100.0.28 0.0.0.3 area 0
+ network 10.100.0.32 0.0.0.3 area 0
+ exit
+end
+!

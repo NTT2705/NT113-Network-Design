@@ -1,0 +1,7 @@
+show ip interface brief
+show ip route
+show ip bgp summary
+show ip bgp
+show controllers serial 0/3/0
+show interfaces Serial0/3/0
+ping 198.51.100.2

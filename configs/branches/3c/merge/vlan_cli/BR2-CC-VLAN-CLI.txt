@@ -1,0 +1,15 @@
+! CLI ONLY - privileged EXEC #; use if Merge omitted VLAN database.
+configure terminal
+vlan 10
+ name BR_VLAN10
+ exit
+vlan 20
+ name BR_VLAN20
+ exit
+vlan 60
+ name BR_VLAN60
+ exit
+vlan 80
+ name BR_VLAN80
+ exit
+end

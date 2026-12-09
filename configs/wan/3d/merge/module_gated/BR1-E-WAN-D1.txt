@@ -1,0 +1,24 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/proposed/BR1-E-WAN.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D1 BRANCH WAN AND UNDERLAY - APPLY AFTER 3C ===
+interface Serial0/3/0
+ shutdown
+ description TO_ISP1
+ ip address 203.0.113.2 255.255.255.252
+ encapsulation hdlc
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 10.0.0.0 255.0.0.0 Null0 254
+ip route 172.16.0.0 255.240.0.0 Null0 254
+ip route 192.168.0.0 255.255.0.0 Null0 254
+ip route 192.0.2.2 255.255.255.255 Serial0/3/0 203.0.113.1
+ip route 192.0.2.2 255.255.255.255 Null0 254
+ip route 198.51.100.2 255.255.255.255 Serial0/3/0 203.0.113.1
+ip route 198.51.100.2 255.255.255.255 Null0 254
+!
+end

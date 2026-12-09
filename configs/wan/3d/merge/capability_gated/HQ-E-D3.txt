@@ -1,0 +1,28 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/proposed/HQ-E.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D3 SINGLE ISP1 PAT - ACL INTERFACE OVERLOAD - RUNTIME UNVERIFIED ===
+ip access-list extended NAT_HQ
+ deny ip 10.10.0.0 0.0.31.255 10.0.0.0 0.255.255.255
+ deny ip 10.10.0.0 0.0.31.255 172.16.0.0 0.15.255.255
+ deny ip 10.10.0.0 0.0.31.255 192.168.0.0 0.0.255.255
+ permit ip 10.10.0.0 0.0.31.255 any
+!
+interface GigabitEthernet0/0
+ ip nat inside
+!
+interface GigabitEthernet0/1
+ ip nat inside
+!
+interface Serial0/3/0
+ ip nat outside
+!
+interface Serial0/3/1
+ ip nat outside
+!
+ip nat inside source list NAT_HQ interface Serial0/3/0 overload
+!
+end

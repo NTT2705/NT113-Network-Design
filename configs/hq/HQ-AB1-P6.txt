@@ -1,0 +1,26 @@
+! HQ-AB1 - P6 ONLY - OFFLINE, NOT PT VERIFIED
+! Source: NT113_Moc_03B_Context_v2.md sections 16.3 and 23.
+! Start at privileged EXEC (#) after P0-P5/P5B checks. No IP changes on switches.
+! Fa0/1-2 remain trunks; optional PortFast/BPDU Guard: ADVANCED_OPTIONAL.md.
+! === P6 CONFIRMED ENDPOINT PORTS ON HQ-AB1 ===
+configure terminal
+interface FastEthernet0/3
+ description ENDPOINT_PC-B-VH
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+ exit
+interface FastEthernet0/4
+ description ENDPOINT_PC-B-IT
+ switchport mode access
+ switchport access vlan 40
+ no shutdown
+ exit
+interface FastEthernet0/5
+ description ENDPOINT_PC-B-NS
+ switchport mode access
+ switchport access vlan 50
+ no shutdown
+ exit
+end
+!

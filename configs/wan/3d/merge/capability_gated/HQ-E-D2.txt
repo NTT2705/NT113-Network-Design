@@ -1,0 +1,14 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/proposed/HQ-E.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D2 BASIC EBGP - ONLY ISP1 NEIGHBOR ACTIVE - MANUAL BACKUP ===
+router bgp 65000
+ bgp router-id 10.100.2.7
+ no neighbor 198.51.100.1 remote-as 65002
+ neighbor 192.0.2.1 remote-as 65001
+!
+!
+end

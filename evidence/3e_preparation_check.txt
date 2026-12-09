@@ -1,0 +1,41 @@
+NT113 3E E0/E1 - targeted preparation check
+Date: 2026-12-09 (Asia/Saigon)
+Source: context/NT113_Moc_03D_Context_v2.md, section 30
+Source SHA256: acdbb85946176e7f0c3716e04ca9bbf810ab7f7347d76f5c25ceb38be3344cac
+
+RESULT: PASS - 59/59 targeted static checks; 0 failures.
+Checks: IP/subnet/next-hop consistency with 3cd_plan; 6 additive public /32 routes;
+existing fully specified and Null0 peer routes; longest-prefix then AD selection;
+private discards/NAT exemption source; HQ Core runtime metadata vs prepared deltas;
+retained ASN/tunnel reservations; phase boundary and local documentation links.
+
+Preservation comparison is against file bytes read at the start of THIS task.
+It is NOT a replacement for a historical HQ baseline, nor resolution of its known mismatch.
+Existing files compared: 161
+Existing files unchanged: 158
+Changed existing files (documentation headers only):
+  configs/README_3C_3D.md
+  configs/wan/3d/README.md
+  configs/wan/3d/VPN_READINESS.md
+pkt: 14/14 unchanged.
+ios_configs: 96/96 unchanged.
+scripts: 7/7 unchanged.
+historical_evidence: 11/11 unchanged.
+planning/3cd_plan.json: unchanged. New checkpoint metadata is planning/3e_preparation.json.
+
+No Packet Tracer or GUI execution, no .pkt/Word edits, no Git.
+No full 3D validator rerun, no config regeneration, no historical hash edits.
+No E0 CLI capability, E1 ping, VPN SA, encryption or failover result is claimed.
+Runtime result numbers in CURRENT_STATE.md are from the user's context.
+New route syntax remains subject to actual CLI and RIB verification on BR1 first.
+
+New prepared files (plus this report):
+  configs/vpn/3e/CURRENT_STATE.md
+  configs/vpn/3e/E0/CAPABILITY_GATE.md
+  configs/vpn/3e/E1/BR1-E-PEER-ROUTES-CLI.txt
+  configs/vpn/3e/E1/BR2-E-PEER-ROUTES-CLI.txt
+  configs/vpn/3e/E1/BR3-E-PEER-ROUTES-CLI.txt
+  configs/vpn/3e/E1/UNDERLAY.md
+  configs/vpn/3e/README.md
+  planning/3e_preparation.json
+

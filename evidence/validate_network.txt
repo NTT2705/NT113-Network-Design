@@ -1,0 +1,45 @@
+NT113 MOC 3B - OFFLINE VALIDATION ONLY
+Time: 2026-12-02T15:38:28+07:00
+Python: 3.12.10
+Source: context/NT113_Moc_03B_Context_v2.md sections 3, 5, 16, 23
+Context SHA256: fee6c4b121168d501218e324e6d2ae52bc8ce123ece44f8e9ae4272e7f0b88a3
+CHECKED: 6 non-overlapping site/infrastructure aggregate blocks; 25 HQ leaf prefixes
+CHECKED: 10 VLAN subnets, 9 routed /30 links, 6 loopback /32 addresses
+CHECKED: 22 links (9 routed + 6 trunks + 7 endpoints); 37 unique switch ports + 7 endpoint NICs
+CHECKED: 61 unique assigned address identities (HSRP VIP counted once per VLAN)
+CHECKED: 4 reserved service IPs and 2 proposed Access management IPs have no collision
+CHECKED: 7 confirmed endpoint ports match context v2; no port reuse or uplink collision
+CHECKED: 8 IOS files, phase order, IP/mask, VLAN, trunk, STP, HSRP, passive OSPF, area 0
+CHECKED: 2 executable P6 files match all 7 endpoint names/ports/VLANs; no placeholders
+CHECKED: legacy endpoint template retired; Fa0/1-2 on Access remain untouched by P6
+SELFTEST PASS: rejected wrong routed mask
+SELFTEST PASS: rejected duplicate routed IP
+SELFTEST PASS: rejected wrong trunk VLAN
+SELFTEST PASS: rejected access mode on uplink
+SELFTEST PASS: rejected active OSPF on SVI
+SELFTEST PASS: rejected HSRP/STP mismatch
+SELFTEST PASS: rejected early L3 enable
+SELFTEST PASS: rejected PortFast on trunk
+SELFTEST PASS: rejected P6 wrong endpoint VLAN
+SELFTEST PASS: rejected P6 duplicate endpoint port
+SELFTEST PASS: rejected P6 endpoint on trunk
+SELFTEST PASS: rejected P6 swapped endpoint names
+SELFTEST PASS: rejected P6 unresolved port
+SELFTEST PASS: rejected model endpoint on trunk
+SELFTEST PASS: rejected model duplicate endpoint port
+CONFIG SHA256:
+HQ-C1.txt b6b4fcfeaeab6b753f8b40114286475a1039990a9916d899ef8af9296f4c039b
+HQ-C2.txt 41d05b932bfec2762af35c440ac61a2fc3345ca5d3fa34cb115fafe7d32e79ca
+HQ-DA1.txt d28a2ed2958a5d6446ab2d637751d3b1b4391d5b51f67ff970318505c0ddb817
+HQ-DA2.txt ee1835882c4aad9e5e29a8a8e49442979ad4184c33e7ce35959c17b10d5e7806
+HQ-DB1.txt 68f4e016fd8033aad1d56782c064ee480f2f4f080a20fd52c6bb1a2d48126427
+HQ-DB2.txt 732a218b31c708c815b2e928aa2c808fd85f07e6fb7ed73535ca7712b4d4156b
+HQ-AA1.txt 7f942be7ff98ea4fc4fdb52d167127dbeba3900ffd88b6a8afe62550c8b63af3
+HQ-AB1.txt 78ac3d4d4ebccb6a3d13969a3c3b982babf7f159ec25a84b07d1facfefeee5e7
+HQ-AA1-P6.txt 54bdd15e00681bd4a0b3cf7870e5a8c40a07b77e9e58f8fce4737e0a40988c28
+HQ-AB1-P6.txt b7bb789f1e38457eb2c9fab7192e8bb676cb143bcd8d75cb2b2aa0127d56c0e9
+RESULT: PASS; 1067 assertions; 0 errors
+PENDING: Packet Tracer application version, backup/startup-config verification, CLI feature support
+PENDING: optional 100000 Mbps OSPF reference bandwidth and multi-uplink HSRP tracking
+NOT TESTED: IOS parser, .pkt topology contents, ping, HSRP/STP/OSPF runtime or failover
+SCOPE: HQ 3B + aggregate block separation; future branch/WAN/VPN leaf plans are not audited here.

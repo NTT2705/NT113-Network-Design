@@ -1,0 +1,8 @@
+show cdp neighbors
+show ip interface brief
+show ip ospf neighbor
+show ip protocols
+show ip ospf
+show ip route
+ping 10.40.0.10
+ping 10.40.1.10

@@ -1,0 +1,28 @@
+NT113 3C/3D OFFLINE STATIC VALIDATION
+Time ICT: 2026-12-03T00:58:02+07:00
+CHECKED: 64 disjoint leaf prefixes including HQ and VPN reservations; 116 unique allocated/reserved IP identities
+CHECKED: 20 proposed links / 40 unique new port ends; HQ Edge 4 independent L3 interfaces
+CHECKED: 9 branch configs from one template; 11 WAN/delta configs + 1 limited single-ISP PAT fallback
+CHECKED: VLAN/subnet/gateway, passive OSPF, BGP default-only filtering and LP 200/100
+CHECKED: NAT ACL first-match exemptions, egress route-map selection, private discard routes
+CHECKED: 23 static public underlay route walks, including HQ-ISP1 link-down assumptions
+CHECKED: all 26 protected HQ/context/.pkt files unchanged by SHA256
+SOURCE SHA256: 45544620f1b30b84185a31c5f2c0a2233a8d34033bca45c1ef0af22e86a1d1e5
+PLAN SHA256: 748ae3cd36dd27c9acf4434416d4335cd77f7e397142b49b228d33516355b25f
+SELFTEST PASS: rejected trunk missing VLAN80
+SELFTEST PASS: rejected SVI active in OSPF
+SELFTEST PASS: rejected wrong /25 mask
+SELFTEST PASS: rejected private BGP export
+SELFTEST PASS: rejected NAT exemption removed
+SELFTEST PASS: rejected NAT egress match removed
+SELFTEST PASS: rejected WAN OSPF leakage
+SELFTEST PASS: rejected unconditional OSPF default
+SELFTEST PASS: rejected HQ delta touches existing port
+SELFTEST PASS: rejected BGP primary preference wrong
+SELFTEST PASS: rejected duplicate endpoint port
+SELFTEST PASS: rejected broken ISP2 return next-hop
+RESULT: PASS; 2995 assertions; 0 errors
+PENDING: all new port mappings, model/module inventory, DCE side and PT command support.
+PENDING: upstream reachability tracking and per-ISP front-door routing for simultaneous dual VPNs.
+NOT EXECUTED: Packet Tracer, IOS parser, real BGP/OSPF/NAT, ping or failover.
+HQ 49/49 final ICMP cases are inherited evidence from context section 27, not rerun here.

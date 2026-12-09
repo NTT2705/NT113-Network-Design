@@ -1,0 +1,218 @@
+[
+  {
+    "file": "hq_future_additions/HQ-C1-ADDONLY-D1.txt",
+    "source": "configs/wan/3d/hq_future_additions/HQ-C1-ADDONLY.txt",
+    "source_sha256": "c75759f0642e21db06db112e4252ad60c219e4b2646b1ff3807dda601e24c7b4",
+    "phases": [
+      "D1"
+    ],
+    "gate": "OFFLINE HQ DELTA ONLY; unused-port confirmation and separate deployment authorization required"
+  },
+  {
+    "file": "hq_future_additions/HQ-C2-ADDONLY-D1.txt",
+    "source": "configs/wan/3d/hq_future_additions/HQ-C2-ADDONLY.txt",
+    "source_sha256": "611c3d14d223528c9396995e8c80b2f29f22ef9f743fd6282a793dda8ced08aa",
+    "phases": [
+      "D1"
+    ],
+    "gate": "OFFLINE HQ DELTA ONLY; unused-port confirmation and separate deployment authorization required"
+  },
+  {
+    "file": "module_gated/HQ-E-D1.txt",
+    "source": "configs/wan/3d/proposed/HQ-E.txt",
+    "source_sha256": "9e82bfd01dc3e23d824fac4f129ce3cdecd2d6132727fc93f3c9a0ca1b00ed4f",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/HQ-E-D2.txt",
+    "source": "configs/wan/3d/proposed/HQ-E.txt",
+    "source_sha256": "9e82bfd01dc3e23d824fac4f129ce3cdecd2d6132727fc93f3c9a0ca1b00ed4f",
+    "phases": [
+      "D2"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "capability_gated/HQ-E-D3.txt",
+    "source": "configs/wan/3d/proposed/HQ-E.txt",
+    "source_sha256": "9e82bfd01dc3e23d824fac4f129ce3cdecd2d6132727fc93f3c9a0ca1b00ed4f",
+    "phases": [
+      "D3"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "routing_gated/HQ-E-D4.txt",
+    "source": "configs/wan/3d/proposed/HQ-E.txt",
+    "source_sha256": "9e82bfd01dc3e23d824fac4f129ce3cdecd2d6132727fc93f3c9a0ca1b00ed4f",
+    "phases": [
+      "D4"
+    ],
+    "gate": "Only after WAN/BGP/public probes and D3 PAT syntax/roles accepted; then test PC NAT"
+  },
+  {
+    "file": "module_gated/BR1-E-WAN-D1.txt",
+    "source": "configs/wan/3d/proposed/BR1-E-WAN.txt",
+    "source_sha256": "f86128977a153650423075bb56c90d8bfed0ea1b80af6c64b2a1279441ddd1ab",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/BR1-E-WAN-D3.txt",
+    "source": "configs/wan/3d/proposed/BR1-E-WAN.txt",
+    "source_sha256": "f86128977a153650423075bb56c90d8bfed0ea1b80af6c64b2a1279441ddd1ab",
+    "phases": [
+      "D3"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "routing_gated/BR1-CC-DEFAULT-D4.txt",
+    "source": "configs/wan/3d/proposed/BR1-CC-DEFAULT.txt",
+    "source_sha256": "d7bc67265a993a7d1c2bc6c4346e2bbf99164a715168c44cb729328719075180",
+    "phases": [
+      "D4"
+    ],
+    "gate": "Only after WAN/BGP/public probes and D3 PAT syntax/roles accepted; then test PC NAT"
+  },
+  {
+    "file": "module_gated/BR2-E-WAN-D1.txt",
+    "source": "configs/wan/3d/proposed/BR2-E-WAN.txt",
+    "source_sha256": "13c8fa73d1d16c4f54259545ce334f0908d6caea880dc3ada76567e51ae66205",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/BR2-E-WAN-D3.txt",
+    "source": "configs/wan/3d/proposed/BR2-E-WAN.txt",
+    "source_sha256": "13c8fa73d1d16c4f54259545ce334f0908d6caea880dc3ada76567e51ae66205",
+    "phases": [
+      "D3"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "routing_gated/BR2-CC-DEFAULT-D4.txt",
+    "source": "configs/wan/3d/proposed/BR2-CC-DEFAULT.txt",
+    "source_sha256": "08d6420c9a4b42d270763767520a72b7fbee958b66a0f88e066be686892ee6b4",
+    "phases": [
+      "D4"
+    ],
+    "gate": "Only after WAN/BGP/public probes and D3 PAT syntax/roles accepted; then test PC NAT"
+  },
+  {
+    "file": "module_gated/BR3-E-WAN-D1.txt",
+    "source": "configs/wan/3d/proposed/BR3-E-WAN.txt",
+    "source_sha256": "0033b6fd7b4762dd33bbb17cf4995447bc543d86ea378678867c52bb5490345e",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/BR3-E-WAN-D3.txt",
+    "source": "configs/wan/3d/proposed/BR3-E-WAN.txt",
+    "source_sha256": "0033b6fd7b4762dd33bbb17cf4995447bc543d86ea378678867c52bb5490345e",
+    "phases": [
+      "D3"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "routing_gated/BR3-CC-DEFAULT-D4.txt",
+    "source": "configs/wan/3d/proposed/BR3-CC-DEFAULT.txt",
+    "source_sha256": "7ae2da32c34e7fbadc2f78616c95cc0ac87c32692c7508a3bbff6fcc514bf361",
+    "phases": [
+      "D4"
+    ],
+    "gate": "Only after WAN/BGP/public probes and D3 PAT syntax/roles accepted; then test PC NAT"
+  },
+  {
+    "file": "module_gated/ISP1-D1.txt",
+    "source": "configs/wan/3d/proposed/ISP1.txt",
+    "source_sha256": "ba4935091238ca4d0fa66842ad15d41d36070814a3b6843a34a6477f6bb6f8a1",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/ISP1-D2.txt",
+    "source": "configs/wan/3d/proposed/ISP1.txt",
+    "source_sha256": "ba4935091238ca4d0fa66842ad15d41d36070814a3b6843a34a6477f6bb6f8a1",
+    "phases": [
+      "D2"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "module_gated/ISP2-D1.txt",
+    "source": "configs/wan/3d/proposed/ISP2.txt",
+    "source_sha256": "95dc16667886c8866ed07771f497f944c64da75258afa5fbdacefbb32fd396e0",
+    "phases": [
+      "D1"
+    ],
+    "gate": "WAN inventory/cabling/ISP DCE confirmed; validate serial up/up after import; HQ Core integration separate"
+  },
+  {
+    "file": "capability_gated/ISP2-D2.txt",
+    "source": "configs/wan/3d/proposed/ISP2.txt",
+    "source_sha256": "95dc16667886c8866ed07771f497f944c64da75258afa5fbdacefbb32fd396e0",
+    "phases": [
+      "D2"
+    ],
+    "gate": "Basic BGP only; network-default and complete ACL/PAT overload need runtime validation; one active HQ neighbor"
+  },
+  {
+    "file": "manual_failover/HQ-E-SELECT-ISP1-D2SWITCH.txt",
+    "source": "configs/wan/3d/manual_failover/HQ-E-SELECT-ISP1.txt",
+    "source_sha256": "25a7c6bf938fd39bae58d3751fb2f35e3de6e531b183cd503e3f2fd18955dd63",
+    "phases": [
+      "D2SWITCH"
+    ],
+    "gate": "MANUAL SWITCH ONLY after initial phases; BGP and PAT are separate actions; no automatic failover"
+  },
+  {
+    "file": "manual_failover/HQ-E-PAT-ISP1-D3SWITCH.txt",
+    "source": "configs/wan/3d/manual_failover/HQ-E-PAT-ISP1.txt",
+    "source_sha256": "69f08cb484128273c17392caee635b510fa7859f35ce8c2a7b473b4ed85ab886",
+    "phases": [
+      "D3SWITCH"
+    ],
+    "gate": "MANUAL SWITCH ONLY after initial phases; BGP and PAT are separate actions; no automatic failover"
+  },
+  {
+    "file": "manual_failover/HQ-E-SELECT-ISP2-D2SWITCH.txt",
+    "source": "configs/wan/3d/manual_failover/HQ-E-SELECT-ISP2.txt",
+    "source_sha256": "9b4ac2ab442a250e71f01d05cdbefb6b9042e1a9dbc76289f0412d79bc6f0162",
+    "phases": [
+      "D2SWITCH"
+    ],
+    "gate": "MANUAL SWITCH ONLY after initial phases; BGP and PAT are separate actions; no automatic failover"
+  },
+  {
+    "file": "manual_failover/HQ-E-PAT-ISP2-D3SWITCH.txt",
+    "source": "configs/wan/3d/manual_failover/HQ-E-PAT-ISP2.txt",
+    "source_sha256": "9656cb711b66225e89b0734b62d1c5966597a374a2aeb94c6863811d29dcc366",
+    "phases": [
+      "D3SWITCH"
+    ],
+    "gate": "MANUAL SWITCH ONLY after initial phases; BGP and PAT are separate actions; no automatic failover"
+  },
+  {
+    "file": "compatibility/HQ-E-PAT-ISP1-ONLY-D3COMPAT.txt",
+    "source": "configs/wan/3d/compatibility/HQ-E-PAT-ISP1-ONLY.txt",
+    "source_sha256": "d676f16fdf214184b32d64885e6b55ca6c29199cfacb0221dee7143300b06a3b",
+    "phases": [
+      "D3COMPAT"
+    ],
+    "gate": "SINGLE ISP1 PAT alternate entry point; same policy as HQ D3; not dual-ISP acceptance"
+  }
+]

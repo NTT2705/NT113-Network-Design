@@ -1,0 +1,47 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/branches/3c/proposed/BR1-AS.txt
+! Proposed ports: verify actual model/ports before import.
+! Gate: SWITCH MERGE UNVERIFIED: verify VLAN database, trunk, STP and L3 functions as applicable
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === C1 LOCAL LINKS VLAN STP - ALL THREE DEVICES OF THIS BRANCH ===
+hostname BR1-AS
+spanning-tree mode rapid-pvst
+vlan 10
+ name BR_VLAN10
+!
+spanning-tree vlan 10 priority 32768
+vlan 20
+ name BR_VLAN20
+!
+spanning-tree vlan 20 priority 32768
+vlan 60
+ name BR_VLAN60
+!
+spanning-tree vlan 60 priority 32768
+vlan 80
+ name BR_VLAN80
+!
+spanning-tree vlan 80 priority 32768
+interface FastEthernet0/2
+ description ENDPOINT_BR1-PC10
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+!
+interface FastEthernet0/3
+ description ENDPOINT_BR1-PC20
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+!
+interface FastEthernet0/1
+ shutdown
+ description TRUNK_TO_BR1-CC
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 10,20,60,80
+ no shutdown
+!
+!
+end

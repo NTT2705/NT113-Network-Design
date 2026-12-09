@@ -1,0 +1,11 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/wan/3d/manual_failover/HQ-E-PAT-ISP2.txt
+! WAN cable/DCE confirmed; basic BGP profile; PAT overload runtime unverified.
+! Gate: MANUAL SWITCH ONLY after initial phases; BGP and PAT are separate actions; no automatic failover
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === D3SWITCH MANUAL PAT CHANGE - NOT AUTOMATIC FAILOVER ===
+no ip nat inside source list NAT_HQ interface Serial0/3/0 overload
+ip nat inside source list NAT_HQ interface Serial0/3/1 overload
+!
+end

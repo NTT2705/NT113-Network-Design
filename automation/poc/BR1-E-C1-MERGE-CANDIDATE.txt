@@ -1,0 +1,9 @@
+! UNTESTED MERGE CANDIDATE - isolated BR1-E only
+hostname BR1-E
+interface GigabitEthernet0/0
+ shutdown
+ description TO_BR1-CC
+ ip address 10.100.1.1 255.255.255.252
+ no shutdown
+!
+end

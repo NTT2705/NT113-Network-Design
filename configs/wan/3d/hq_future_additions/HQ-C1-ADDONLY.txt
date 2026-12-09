@@ -1,0 +1,22 @@
+! HQ-C1 ADDONLY - 3D - BASIC BGP MANUAL BACKUP - WAN CABLE/DCE CONFIRMED - PAT RUNTIME PENDING
+! DO NOT PASTE until model/module/ports match the confirmed topology.
+! Start at privileged EXEC (#). Paste one phase at a time; inspect errors.
+! No automatic save. No claim of Packet Tracer CLI support.
+!
+! EXISTING HQ DEVICE: archive running-config and verify this port is unused.
+! Do not apply now. This future delta adds ONLY the new Edge link.
+! === D1 FUTURE CORE ADDITION - ONLY AFTER APPROVED PORT CONFIRMATION ===
+configure terminal
+interface GigabitEthernet0/2
+ shutdown
+ no switchport
+ description TO_HQ-E
+ ip address 10.100.0.38 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ no passive-interface GigabitEthernet0/2
+ network 10.100.0.36 0.0.0.3 area 0
+ exit
+end
+!

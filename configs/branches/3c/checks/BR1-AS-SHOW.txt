@@ -1,0 +1,5 @@
+show cdp neighbors
+show ip interface brief
+show vlan brief
+show interfaces trunk
+show spanning-tree

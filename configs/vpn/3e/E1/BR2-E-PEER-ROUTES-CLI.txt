@@ -1,0 +1,10 @@
+! E1 CONDITIONAL ADD-ONLY - BR2-E - privileged EXEC (#)
+! Use after BR1 confirms the method. Read UNDERLAY.md and verify this router.
+! Require Serial0/3/0 + connected ISP1 next-hop 203.0.113.5 reachable first.
+! No VPN, NAT, private route, interface or default-route changes. No auto-save.
+configure terminal
+ip route 192.0.2.2 255.255.255.255 203.0.113.5
+ip route 198.51.100.2 255.255.255.255 203.0.113.5
+end
+show ip route 192.0.2.2
+show ip route 198.51.100.2

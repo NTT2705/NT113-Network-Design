@@ -1,0 +1,50 @@
+{
+  "survey_date_ICT": "2026-12-03",
+  "packet_tracer": {
+    "executable": "D:\\Cisco Packet Tracer 8.2.2\\bin\\PacketTracer.exe",
+    "file_version": "8.2.2.0400",
+    "product_version": "8.2.2.0400",
+    "processes": [
+      {
+        "ProcessName": "PacketTracer",
+        "Id": 23184,
+        "Path": "D:\\Cisco Packet Tracer 8.2.2\\bin\\PacketTracer.exe",
+        "MainWindowTitle": ""
+      },
+      {
+        "ProcessName": "PacketTracer",
+        "Id": 23760,
+        "Path": "D:\\Cisco Packet Tracer 8.2.2\\bin\\PacketTracer.exe",
+        "MainWindowTitle": ""
+      }
+    ],
+    "uia_core_exists": true
+  },
+  "python": {
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\I PC\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "modules": {
+      "pyautogui": false,
+      "pywinauto": false,
+      "PIL": false,
+      "win32gui": false,
+      "win32clipboard": false,
+      "comtypes": false,
+      "uiautomation": false,
+      "pynput": false,
+      "psutil": false
+    }
+  },
+  "computer_use": {
+    "sky_import": "SUCCESS",
+    "list_windows": "FAILED on two calls",
+    "error": "Computer Use native pipe is unavailable: failed to connect native pipe: The system cannot find the file specified. (os error 2)",
+    "live_UIA_tree_or_screenshot_captured": false
+  },
+  "cim_process_query": "Access denied (HRESULT 0x80041003); Get-Process fallback succeeded",
+  "inputs_sent": false,
+  "packages_installed": false,
+  "pkt_opened_or_written": false,
+  "api_called": false
+}

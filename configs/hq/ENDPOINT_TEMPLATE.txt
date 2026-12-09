@@ -1,0 +1,4 @@
+! RETIRED - endpoint mapping confirmed in context v2 sections 16.3 and 23.
+! This file is a pointer only; do not remove comment prefixes.
+! Paste HQ-AA1-P6.txt on HQ-AA1; paste HQ-AB1-P6.txt on HQ-AB1.
+! See README.md for prerequisite phases and endpoint_ip.md for static IP settings.

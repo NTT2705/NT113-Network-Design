@@ -1,0 +1,170 @@
+! HQ-DB1 - NT113 MOC 3B - OFFLINE, NOT PT VERIFIED
+! Read README.md. Start at privileged EXEC (#); run enable manually from >.
+! Paste ONE phase only. Complete that phase on ALL listed switches first.
+! No automatic save; verify each phase, then copy running-config startup-config.
+!
+! === P0 HOSTNAME ===
+configure terminal
+hostname HQ-DB1
+end
+!
+! === P1A ISOLATE L3 - ALL SIX L3 SWITCHES BEFORE P1B ===
+configure terminal
+interface FastEthernet0/1
+ shutdown
+ exit
+interface FastEthernet0/2
+ shutdown
+ exit
+end
+!
+! === P1B ROUTED PORTS - KEEP DOWN UNTIL ALL ENDS CONVERTED ===
+configure terminal
+ip routing
+interface FastEthernet0/1
+ shutdown
+ no switchport
+ description L3_to_HQ-C1_Fa0/4
+ ip address 10.100.0.14 255.255.255.252
+ exit
+interface FastEthernet0/2
+ shutdown
+ no switchport
+ description L3_to_HQ-C2_Fa0/4
+ ip address 10.100.0.30 255.255.255.252
+ exit
+end
+!
+! === P1C ENABLE L3 - ONLY AFTER P1B ON ALL SIX ===
+configure terminal
+interface FastEthernet0/1
+ no shutdown
+ exit
+interface FastEthernet0/2
+ no shutdown
+ exit
+end
+!
+! === P2 VLAN AND TRUNKS - KEEP TRUNKS DOWN ===
+configure terminal
+vlan 30
+ name VAN_HANH_B
+ exit
+vlan 40
+ name IT_B
+ exit
+vlan 50
+ name QUAN_LY_NS_B
+ exit
+vlan 61
+ name VOICE_B
+ exit
+vlan 81
+ name MANAGEMENT_B
+ exit
+interface FastEthernet0/3
+ shutdown
+ description TRUNK_to_HQ-AB1_Fa0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 30,40,50,61,81
+ exit
+interface FastEthernet0/4
+ shutdown
+ description TRUNK_to_HQ-DB2_Fa0/4
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 1
+ switchport trunk allowed vlan 30,40,50,61,81
+ exit
+end
+!
+! === P3A STP - COMPLETE ON ALL FOUR DISTRIBUTION AND TWO ACCESS ===
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 30 priority 24576
+spanning-tree vlan 40 priority 28672
+spanning-tree vlan 50 priority 28672
+spanning-tree vlan 61 priority 24576
+spanning-tree vlan 81 priority 28672
+end
+!
+! === P3B ENABLE TRUNKS - ONLY AFTER P3A ON ALL SIX L2 SWITCHES ===
+configure terminal
+interface FastEthernet0/3
+ no shutdown
+ exit
+interface FastEthernet0/4
+ no shutdown
+ exit
+end
+!
+! === P4 SVI AND HSRP - FOUR DISTRIBUTION SWITCHES ===
+configure terminal
+interface Vlan30
+ description VAN_HANH_B
+ ip address 10.10.4.2 255.255.254.0
+ standby 30 ip 10.10.4.1
+ standby 30 priority 110
+ standby 30 preempt
+ no shutdown
+ exit
+interface Vlan40
+ description IT_B
+ ip address 10.10.6.2 255.255.255.0
+ standby 40 ip 10.10.6.1
+ standby 40 priority 100
+ standby 40 preempt
+ no shutdown
+ exit
+interface Vlan50
+ description QUAN_LY_NS_B
+ ip address 10.10.7.2 255.255.255.0
+ standby 50 ip 10.10.7.1
+ standby 50 priority 100
+ standby 50 preempt
+ no shutdown
+ exit
+interface Vlan61
+ description VOICE_B
+ ip address 10.10.12.2 255.255.252.0
+ standby 61 ip 10.10.12.1
+ standby 61 priority 110
+ standby 61 preempt
+ no shutdown
+ exit
+interface Vlan81
+ description MANAGEMENT_B
+ ip address 10.10.18.2 255.255.255.0
+ standby 81 ip 10.10.18.1
+ standby 81 priority 100
+ standby 81 preempt
+ no shutdown
+ exit
+end
+!
+! === P5 LOOPBACK AND OSPF AREA 0 - READ OPTIONAL P5B BEFORE ACCEPTANCE ===
+configure terminal
+interface Loopback0
+ ip address 10.100.2.5 255.255.255.255
+ exit
+router ospf 1
+ router-id 10.100.2.5
+ passive-interface Loopback0
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan50
+ passive-interface Vlan61
+ passive-interface Vlan81
+ network 10.100.2.5 0.0.0.0 area 0
+ network 10.100.0.12 0.0.0.3 area 0
+ network 10.100.0.28 0.0.0.3 area 0
+ network 10.10.4.0 0.0.1.255 area 0
+ network 10.10.6.0 0.0.0.255 area 0
+ network 10.10.7.0 0.0.0.255 area 0
+ network 10.10.12.0 0.0.3.255 area 0
+ network 10.10.18.0 0.0.0.255 area 0
+ exit
+end
+!

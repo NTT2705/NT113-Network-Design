@@ -1,0 +1,11 @@
+configure terminal
+interface Loopback0
+ ip address 10.100.2.11 255.255.255.255
+ exit
+router ospf 1
+ router-id 10.100.2.11
+ passive-interface Loopback0
+ network 10.100.2.11 0.0.0.0 area 0
+ network 10.100.1.0 0.0.0.3 area 0
+ exit
+end

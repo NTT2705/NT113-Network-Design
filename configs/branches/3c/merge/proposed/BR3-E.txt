@@ -1,0 +1,27 @@
+! RUNNING CONFIG MERGE - no EXEC wrappers
+! Source: configs/branches/3c/proposed/BR3-E.txt
+! Proposed ports: verify actual model/ports before import.
+! Gate: 2911 C1/C2 Merge verified by user on BR1-E only; other devices pending
+! Merge adds commands; it does not reset an existing device. No automatic save.
+!
+! === C1 LOCAL LINKS VLAN STP - ALL THREE DEVICES OF THIS BRANCH ===
+hostname BR3-E
+interface GigabitEthernet0/0
+ shutdown
+ description TO_BR3-CC
+ ip address 10.100.1.9 255.255.255.252
+ no shutdown
+!
+!
+! === C2 SVI LOOPBACK OSPF AREA 0 - EDGE AND COLLAPSED CORE ===
+interface Loopback0
+ ip address 10.100.2.31 255.255.255.255
+!
+router ospf 1
+ router-id 10.100.2.31
+ passive-interface Loopback0
+ network 10.100.2.31 0.0.0.0 area 0
+ network 10.100.1.8 0.0.0.3 area 0
+!
+!
+end

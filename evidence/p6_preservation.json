@@ -1,0 +1,86 @@
+{
+  "configs/hq/HQ-AA1.txt": {
+    "before_sha256": "257d13d19a8d7d64afad825b1c196bf7248960eb3d268bf39e1365214870c081",
+    "p0_p5_sha256": "def4675d4e785a0227a1d2538b3c64b76202a3f4f50a5d6f2eabb44ffe94120d",
+    "after_sha256": "7f942be7ff98ea4fc4fdb52d167127dbeba3900ffd88b6a8afe62550c8b63af3",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": false
+  },
+  "configs/hq/HQ-AB1.txt": {
+    "before_sha256": "dce8f4d1702064f827a95e3646bfc30b4d22e431b096414a83476b57e7b1cb5d",
+    "p0_p5_sha256": "c081f174fb26f8acf1a49f997005bf81f7c21989cbbfa8de3f06c7e1f8a005bb",
+    "after_sha256": "78ac3d4d4ebccb6a3d13969a3c3b982babf7f159ec25a84b07d1facfefeee5e7",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": false
+  },
+  "configs/hq/HQ-C1.txt": {
+    "before_sha256": "b6b4fcfeaeab6b753f8b40114286475a1039990a9916d899ef8af9296f4c039b",
+    "p0_p5_sha256": "b6b4fcfeaeab6b753f8b40114286475a1039990a9916d899ef8af9296f4c039b",
+    "after_sha256": "b6b4fcfeaeab6b753f8b40114286475a1039990a9916d899ef8af9296f4c039b",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "configs/hq/HQ-C2.txt": {
+    "before_sha256": "41d05b932bfec2762af35c440ac61a2fc3345ca5d3fa34cb115fafe7d32e79ca",
+    "p0_p5_sha256": "41d05b932bfec2762af35c440ac61a2fc3345ca5d3fa34cb115fafe7d32e79ca",
+    "after_sha256": "41d05b932bfec2762af35c440ac61a2fc3345ca5d3fa34cb115fafe7d32e79ca",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "configs/hq/HQ-DA1.txt": {
+    "before_sha256": "d28a2ed2958a5d6446ab2d637751d3b1b4391d5b51f67ff970318505c0ddb817",
+    "p0_p5_sha256": "d28a2ed2958a5d6446ab2d637751d3b1b4391d5b51f67ff970318505c0ddb817",
+    "after_sha256": "d28a2ed2958a5d6446ab2d637751d3b1b4391d5b51f67ff970318505c0ddb817",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "configs/hq/HQ-DA2.txt": {
+    "before_sha256": "ee1835882c4aad9e5e29a8a8e49442979ad4184c33e7ce35959c17b10d5e7806",
+    "p0_p5_sha256": "ee1835882c4aad9e5e29a8a8e49442979ad4184c33e7ce35959c17b10d5e7806",
+    "after_sha256": "ee1835882c4aad9e5e29a8a8e49442979ad4184c33e7ce35959c17b10d5e7806",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "configs/hq/HQ-DB1.txt": {
+    "before_sha256": "68f4e016fd8033aad1d56782c064ee480f2f4f080a20fd52c6bb1a2d48126427",
+    "p0_p5_sha256": "68f4e016fd8033aad1d56782c064ee480f2f4f080a20fd52c6bb1a2d48126427",
+    "after_sha256": "68f4e016fd8033aad1d56782c064ee480f2f4f080a20fd52c6bb1a2d48126427",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "configs/hq/HQ-DB2.txt": {
+    "before_sha256": "732a218b31c708c815b2e928aa2c808fd85f07e6fb7ed73535ca7712b4d4156b",
+    "p0_p5_sha256": "732a218b31c708c815b2e928aa2c808fd85f07e6fb7ed73535ca7712b4d4156b",
+    "after_sha256": "732a218b31c708c815b2e928aa2c808fd85f07e6fb7ed73535ca7712b4d4156b",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "topology/DoAnThietKeMang.pkt": {
+    "before_sha256": "ba5168608e154bd4cfa1e590a9d73363829cab5f28ca9aec97f5c31a3e3c9d16",
+    "p0_p5_sha256": "ba5168608e154bd4cfa1e590a9d73363829cab5f28ca9aec97f5c31a3e3c9d16",
+    "after_sha256": "ba5168608e154bd4cfa1e590a9d73363829cab5f28ca9aec97f5c31a3e3c9d16",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "topology/NT113_Moc03B_HQ_LAN.pkt": {
+    "before_sha256": "33c15aabcec416f49543cadb8a9773fb05c0e182ecb67725354b7c10f1e2c57a",
+    "p0_p5_sha256": "33c15aabcec416f49543cadb8a9773fb05c0e182ecb67725354b7c10f1e2c57a",
+    "after_sha256": "33c15aabcec416f49543cadb8a9773fb05c0e182ecb67725354b7c10f1e2c57a",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "context/NT113_Moc_03B_Context.md": {
+    "before_sha256": "65ed55199e2354b678250a08ef2573ab9ce3475c6f75b2e01b828f7eec7b6a5b",
+    "p0_p5_sha256": "65ed55199e2354b678250a08ef2573ab9ce3475c6f75b2e01b828f7eec7b6a5b",
+    "after_sha256": "65ed55199e2354b678250a08ef2573ab9ce3475c6f75b2e01b828f7eec7b6a5b",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  },
+  "context/NT113_Moc_03B_Context_v2.md": {
+    "before_sha256": "fee6c4b121168d501218e324e6d2ae52bc8ce123ece44f8e9ae4272e7f0b88a3",
+    "p0_p5_sha256": "fee6c4b121168d501218e324e6d2ae52bc8ce123ece44f8e9ae4272e7f0b88a3",
+    "after_sha256": "fee6c4b121168d501218e324e6d2ae52bc8ce123ece44f8e9ae4272e7f0b88a3",
+    "p0_p5_unchanged": true,
+    "whole_file_unchanged": true
+  }
+}
